@@ -4,59 +4,510 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>כתבי אפרים</title>
+  <meta name="description" content="אתר זיכרון לסמ״ר אפרים יכמן ז״ל, לוחם גבעתי שנפל בקרב בעזה." />
+  <meta property="og:title" content="אתר זיכרון לאפרים יכמן ז״ל" />
+  <meta property="og:description" content="״היופי האמיתי הוא האמת״ — כתבים, תמונות, זיכרונות וסרטונים לזכרו." />
+  <meta property="og:image" content="https://www.ephraimjackman.com/images/ephraim.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+:root {
+  --bg-paper: #FAF8F5;
+  --bg-stone: #F2EEE7;
+  --bg-ink: #16191E;
+  --ink: #1E1C1A;
+  --ink-muted: #5E5951;
+  --ink-subtle: #878076;
+  --rule: #DFD8CD;
+  --accent-navy: #1E2D3D;
+  --accent-givati: #563263;
+  --accent-sand: #B08E5B;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background-color: var(--bg-paper); }
+body {
+  margin: 0;
+  font-family: 'Heebo', 'Assistant', sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.font-serif-display { font-family: 'Frank Ruhl Libre', 'Cormorant Garamond', Georgia, serif; }
+html[lang="en"] .font-serif-display { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif; }
+.paper-section { background-color: var(--bg-paper); }
+.stone-section { background-color: var(--bg-stone); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cinema-section { background-color: var(--bg-ink); color: #F4F1EC; }
+.eyebrow { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--accent-sand); font-weight: 600; }
+html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.76rem; }
+.hairline-short { width: 48px; height: 1px; background-color: var(--accent-sand); display: block; }
+.balanced { text-wrap: balance; }
+.site-nav {
+  background-color: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-link { position: relative; color: var(--ink-muted); transition: color 0.2s ease; padding: 0.25rem 0; }
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.nav-link.active::after { content: ''; position: absolute; bottom: -2px; inset-inline: 0; height: 1.5px; background-color: var(--accent-sand); }
+.btn-editorial {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
+  border: 1px solid var(--ink); color: var(--ink); background: transparent;
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
+}
+.btn-editorial:hover { background: var(--ink); color: var(--bg-paper); }
+.btn-editorial-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--bg-paper);
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
+}
+.btn-editorial-dark:hover { background: var(--accent-navy); border-color: var(--accent-navy); }
+.btn-editorial-light {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
+  border: 1px solid rgba(244, 241, 236, 0.45); color: #F4F1EC; background: transparent;
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
+}
+.btn-editorial-light:hover { background: #F4F1EC; color: var(--bg-ink); border-color: #F4F1EC; }
+.archival-input {
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid #C8BFB2;
+  padding: 0.85rem 0.2rem; font-size: 1rem; color: var(--ink); transition: border-color 0.2s ease;
+}
+.archival-input::placeholder { color: #9A9287; }
+.archival-input:focus { outline: none; border-bottom-color: var(--accent-navy); }
+.hero-portrait {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(250, 248, 245, 0.7);
+  padding: 6px; background: rgba(250, 248, 245, 0.08);
+  transition: transform 0.5s ease;
+}
+.hero-portrait:hover { transform: scale(1.02); }
+.ktav-entry { border-top: 1px solid var(--rule); padding-top: 2rem; padding-bottom: 2rem; transition: border-color 0.25s ease; }
+.ktav-entry:hover { border-top-color: var(--accent-sand); }
+.gallery-tile { position: relative; overflow: hidden; background: #E7E1D7; cursor: zoom-in; }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); display: block; }
+.gallery-tile:hover img { transform: scale(1.04); }
+.memory-quote { position: relative; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.quote-mark { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif; font-size: 3.5rem; line-height: 0.7; color: var(--accent-sand); opacity: 0.7; display: block; margin-bottom: 0.5rem; }
+.tab-underline { position: relative; padding: 0.6rem 0.2rem; color: var(--ink-muted); font-weight: 500; transition: color 0.2s ease; cursor: pointer; background: none; border: 0; }
+.tab-underline:hover, .tab-underline.active { color: var(--ink); }
+.tab-underline.active::after { content: ''; position: absolute; bottom: 0; inset-inline: 0; height: 2px; background-color: var(--accent-givati); }
+.skeleton { background: linear-gradient(90deg, #EAE4DA 25%, #F5F1EB 50%, #EAE4DA 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.fade-in { animation: fadeUp 0.7s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.lightbox-backdrop { background: rgba(12, 13, 16, 0.94); backdrop-filter: blur(8px); }
+.candle-flame {
+  width: 8px; height: 12px; display: inline-block;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #FFF7D6 0%, #F5B841 55%, rgba(245, 130, 32, 0.4) 100%);
+  box-shadow: 0 0 12px rgba(245, 184, 65, 0.85);
+  animation: flicker 2.6s ease-in-out infinite alternate;
+}
+@keyframes flicker { 0% { transform: scale(1) rotate(-1deg); opacity: 0.92; } 50% { transform: scale(1.06, 0.96) rotate(1deg); opacity: 1; } 100% { transform: scale(0.97, 1.04) rotate(-0.5deg); opacity: 0.9; } }
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
 
+  <header class="site-nav sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="md:hidden text-xl text-[#1E1C1A] p-1" aria-label="Menu">☰</button>
+        <a href="login.html" class="font-serif-display text-lg md:text-xl font-bold text-[#1E1C1A] hover:text-[#563263] transition whitespace-nowrap truncate" data-i18n="siteTitle">לזכרו של אפרים יכמן</a>
+      </div>
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="index.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navHome">דף הבית</a>
+        <a href="ktavim.html" class="nav-link text-sm whitespace-nowrap active font-semibold" data-i18n="navKtavim">כתבי אפרים</a>
+        <a href="memories.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navMemories">מכתבים וזכרונות</a>
+        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="nav-link text-sm whitespace-nowrap" data-i18n="navGallery">גלריה</a>
+        <a href="videos.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navVideos">סרטונים</a>
+        <a href="articles.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navArticles">כתבות</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openSearchBtn" type="button" class="p-2 text-[#1E1C1A] hover:text-[#563263] transition" aria-label="Search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <span class="h-4 w-px bg-[#DFD8CD]"></span>
+        <button id="langToggleBtn" type="button" class="px-2.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#1E1C1A] hover:text-[#563263] transition">EN</button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden md:hidden bg-[#FAF8F5] border-t border-[#DFD8CD] px-5 py-4 space-y-3">
+      <a href="index.html" class="block text-base text-[#1E1C1A]" data-i18n="navHome">דף הבית</a>
+      <a href="ktavim.html" class="block text-base text-[#1E1C1A]" data-i18n="navKtavim">כתבי אפרים</a>
+      <a href="memories.html" class="block text-base text-[#1E1C1A]" data-i18n="navMemories">מכתבים וזכרונות</a>
+      <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="block text-base text-[#1E1C1A]" data-i18n="navGallery">גלריה</a>
+      <a href="videos.html" class="block text-base text-[#1E1C1A]" data-i18n="navVideos">סרטונים</a>
+      <a href="articles.html" class="block text-base text-[#1E1C1A]" data-i18n="navArticles">כתבות</a>
+    </nav>
+  </header>
   <main class="max-w-3xl mx-auto px-6 py-20 md:py-24">
     <div class="text-center space-y-4 mb-16">
-      <p class="eyebrow" data-i18n="ktavimEyebrow"></p>
-      <h1 class="font-serif-display text-4xl md:text-6xl font-bold text-[#1E1C1A]" data-i18n="ktavimHeading"></h1>
+      <p class="eyebrow" data-i18n="ktavimEyebrow">מילים שנשארו</p>
+      <h1 class="font-serif-display text-4xl md:text-6xl font-bold text-[#1E1C1A]" data-i18n="ktavimHeading">כתבי אפרים</h1>
       <span class="hairline-short mx-auto"></span>
-      <p class="text-lg text-[#5E5951] leading-relaxed balanced max-w-xl mx-auto pt-2" data-i18n="ktavimIntro"></p>
+      <p class="text-lg text-[#5E5951] leading-relaxed balanced max-w-xl mx-auto pt-2" data-i18n="ktavimIntro">מחשבותיו, הגיגיו והשקפת עולמו של אפרים – כפי שכתב אותן בעצמו.</p>
     </div>
-
-    <div id="ktavimFullContainer">
-      <div class="skeleton h-48 mb-8"></div>
-      <div class="skeleton h-48"></div>
-    </div>
+    <div id="ktavimFullContainer"><div class="skeleton h-48 mb-8"></div><div class="skeleton h-48"></div></div>
   </main>
 
-  <div id="site-footer"></div>
-
-  <script src="js/i18n.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/shared.js"></script>
+  <footer class="cinema-section border-t border-white/10 py-14 px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-10 text-center md:text-start">
+      <div class="space-y-3">
+        <div class="flex items-center justify-center md:justify-start gap-2.5">
+          <span class="candle-flame" aria-hidden="true"></span>
+          <p class="font-serif-display text-xl text-white" data-i18n="footerMemory">לזכרו של סמ״ר אפרים יכמן ז״ל</p>
+        </div>
+        <p class="text-sm text-[#B7B0A4]" data-i18n="footerDates">כ״ו באדר תשס״ב – ט״ו בטבת תשפ״ד · 2002–2023</p>
+        <p class="text-xs text-[#878076]" data-i18n="footerNote">האתר הוקם באהבה על ידי משפחה וחברים.</p>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-sm text-[#D6D0C5]">
+        <a href="ktavim.html" class="hover:text-white transition" data-i18n="navKtavim">כתבי אפרים</a>
+        <a href="memories.html" class="hover:text-white transition" data-i18n="navMemories">מכתבים וזכרונות</a>
+        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="navGallery">גלריה</a>
+        <a href="videos.html" class="hover:text-white transition" data-i18n="navVideos">סרטונים</a>
+        <a href="articles.html" class="hover:text-white transition" data-i18n="navArticles">כתבות</a>
+        <a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target="_blank" rel="noopener noreferrer" class="text-[#D9B982] hover:text-[#F0D9AD] transition" data-i18n="donateHeading">תרומה לזכר אפרים</a>
+      </div>
+    </div>
+  </footer>
   <script>
+window.API_BASE = 'https://efraimemorial-production.up.railway.app';
+window.GOOGLE_PHOTOS_URL = 'https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3';
+window.DONATE_URL = 'https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he';
+window.BACKUP_KTAVIM = [{"id": "backup-1", "title": "הצמד בעמדה", "content": "מחפש להתחבר לאדם שממולו לשמוע מה הסיפור האמיתי, להציק אבל בטעם טוב לחפור אבל לא להיות מדי קרוב. לפעמים בסוף נמאס ולא נעים, לפעמים הדברים החשוכים ביותר מתגלים.\nלפעמים אנשים נפתחים בשנייה, מחפשים לספר, ולפעמים הכל חבוי בהסתר\nהניסיון במפגש הנשמות כחיבור ואיחוד השתדלות עושים ולחם על פני המים שולחים. \nדיבור דבר כה עוצמתי שנזכה לפעול איתו לטוב.\n"}, {"id": "backup-2", "title": "מטבח", "content": "חווית הלא לשמה היא לא חיובית . חווית יראת העונש היא לעשות את המינימום המוחלט. לשכוח את האידיאלים ולשקוע בקטנות. לצאת לידי חובה ולא יותר וגם את זה המינימלי ביותר.\nרוצה לחיות חיי גדלות עם אידיאלים נוצצים כשהכל ברור ואין שום ריק בפנים. שאלוקים מאיר באור גדול את הנשמה שצמאה לכחול, שהוא התכלת שדומה לים וכסא השמים\nהלוואי וניתן ליעוד להתממש. שנוכל למצוא בכל רגע קטן את היש. שכולנו נתאחד ונתגבש וביחד ביראה נעבדך כימי עולם. נכסוף אליך כסיפות משמעותיות כמו פעם. \n"}, {"id": "backup-3", "title": "חילול המוזיקה והאידיאה", "content": "חילול המוזיקה הוא דבר יום יומי, אקורד, 2 וזהו, לפעמים מוסיפים קצת תוכן לא משמעותי וגם כשסוף סוף יש משמעות זה עוד חברה ועוד כאב על אהבת נעורים, צעקת שבר שלא הוגן ושכל החיים דפוקים. סתם בלבולי מילים, והכל בלי שום טיפת הרמוניה, בלי שאיפה של שלום בין צלילים, רק קליט קליט קליט, חוסר משמעות וחוסר מוזיקה השילוב הראוי של חילול המוזיקה. נתחיל עם להשמיד את התופים יוצרי הקצב העוצמתי, נמשיך עם חיסול צלילי המחשב שרק מלאכותיות הם מוסיפים, נחזור לאותנטיות של פעם ובעיקר לנשמה שמתה כבר להוציא את אמיתתה.\n"}, {"id": "backup-4", "title": "הסדר", "content": "\"הסדר\" זה כואב , זה לכאורה פשרה ואת זה אני לא אוהב. עם זמן אינסופי היינו עושים הכל 2.8 + קבע ארוך. \nאך הזמן מוגבל והשניות מתקדמות, והתורה חסרה. אוי כמה חסרה לעמ\"י. מרגיש שהגענו לימות המשיח והחבל מתארך* ויש צורך במשיכה למעלה.\nבמיוחד שמדובר בחיי הגדוד הבינוניים, לא חיי גדלות סיירתים או פיקודיים (שגם הם במקומם מונחים...).\nאתגר הבינוניות הוא גדול ולחיות אותו כאידיאל כשאחרים לא הוא קשה כפליים.\nלכן הפשרה מחפשת לתת תרומה משמעותית אך לפגוע במידתיות בלימוד. צו השעה הכפול יוצר חיים של פשרה\n"}, {"id": "backup-5", "title": "הרהורים", "content": "יש לי הרהורים רעים. לא רוצה אותם עוד בחיים. מאיפה הם נובעים? מה עוד אפשר לתקן, מאיזה כיוון מגיעים? איפה התשובה המנחמת? כואבת ככל שתהיה, אך משלמת אותך. מי הוא בעל המחשבות? מהיכן הם מגיעות?\nלגוף יש עוצמות וצריך להכיר בהם. \nאני רק בנאדם ולא להכל יש לי תשובות. \nהלב מחפש מפלט חדש לניתוב האנרגיות. \n"}];
+window.BACKUP_MEMORIES = [{"id": "backup-1", "name": "חבר של אפרים", "message": "תורנות מטבח עם אפרים בטירונות שלנו היה שבוע שבו המחלקה התפצלה לשתיים. חצי היו בשמירות במטווחים וחצי היו בתורנות מטבח. אפריים ואני היינו חלק מהחבריה שנשארו לתורנות מטבח. בהתחלה התלהבנו, חשבנו שהרווחנו... אנחנו ישנים בחדרים, יש לנו בית כנסת, אנחנו אוכלים טוב בחדר אוכל, תייש רציני... עד שהתחיל השבוע. התורנות מטבח זה אחד הדברים המתישים שאפשר לעשות. קמים עוד לפני שהשמש זורחת בשביל להתפלל, עובדים ממש כל היום ומסיימים באזור 21:00-22:00 בערב, כשהעבודה היא לנקות ולקרצף, לנקות ולקרצף, כל היום. מדי פעם גם לזרוק זבל. ככה במשך כל השבוע. בתוך המטבח היו כמה משימות, חלקן יותר נחשקות וחלקן פחות... המשימה הכי פחות טובה הייתה לשטוף גסטרונומים. (כמובן שאפרים התנדב למשימה הזאת כמה פעמים). ובאחד הימים אני זוכר שהטבחים ממש הגזימו. הם ראו שאנחנו הביינישים עושים עבודה טובה, והם החליטו להנפיץ עלינו כל מיני משימות, כמו לנקות תקרה, לקרצף ידיות... ועוד כל מיני משימות מונפצות. אני זוכר שככל שהתקדם היום אני יותר ויותר התחרפנתי ואיבדתי סבלנות כלפי הטבחים והמשימות שהם נתנו..."}];
+
+window.SITE_I18N = {
+  he: {
+    siteTitle: 'לזכרו של אפרים יכמן',
+    navHome: 'דף הבית',
+    navKtavim: 'כתבי אפרים',
+    navMemories: 'מכתבים וזכרונות',
+    navGallery: 'גלריה',
+    navVideos: 'סרטונים',
+    navArticles: 'כתבות',
+    langToggle: 'EN',
+    searchPlaceholder: 'חפשו כתבים, זיכרונות, סרטונים או כתבות...',
+    searchButton: 'חיפוש',
+    searchLoading: 'מחפש...',
+    searchEmpty: 'לא נמצאו תוצאות עבור החיפוש שלך.',
+    heroEyebrow: 'סמ״ר · חטיבת גבעתי · תשס״ב – תשפ״ד',
+    heroQuote: '״היופי האמיתי הוא האמת״',
+    heroName: 'אפרים יכמן',
+    heroFamily: 'בן ליאת ושמואל · אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה',
+    heroDate: 'נפל בקרב בעזה · ט״ו בטבת תשפ״ד (26.12.2023) · בן 21 בנופלו',
+    aboutEyebrow: 'סיפור חייו',
+    aboutTitle: 'אודות אפרים',
+    factBornLabel: 'לידה',
+    factBornValue: 'כ״ו באדר תשס״ב (10.3.2002) · אלון שבות',
+    factServiceLabel: 'שירות צבאי',
+    factServiceValue: 'התגייס ב־11.11.2021 · חטיבת גבעתי',
+    factFallenLabel: 'נפל בקרב',
+    factFallenValue: 'ט״ו בטבת תשפ״ד (26.12.2023) · עזה',
+    factRestLabel: 'מנוחת עולמים',
+    factRestValue: 'החלקה הצבאית, בית העלמין כפר עציון',
+    aboutP1: 'בנם של ליאת ושמואל. נולד ביום כ״ו באדר תשס״ב (10.3.2002) באלון שבות, אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה.',
+    aboutP2: 'ביום 11.11.2021 התגייס לצה״ל ושירת במסירות בחטיבת גבעתי. אפרים נשא איתו עומק של מחשבה, חיפוש כן אחר אמת ונוכחות שקטה שהאירה את סביבתו.',
+    aboutP3: 'סמל אפרים יכמן נפל בקרב ביום ט״ו בטבת תשפ״ד (26.12.2023), בן עשרים ואחת בנופלו. הוא הובא למנוחות בחלקה הצבאית בבית העלמין כפר עציון, והותיר אחריו הורים ושישה אחים. לאחר נפילתו הועלה לדרגת סמל ראשון.',
+    ktavimEyebrow: 'מילים שנשארו',
+    ktavimHeading: 'כתבי אפרים',
+    ktavimIntro: 'מחשבותיו, הגיגיו והשקפת עולמו של אפרים – כפי שכתב אותן בעצמו.',
+    ktavimViewAll: 'לכל הכתבים',
+    ktavimEmpty: 'אין עדיין כתבים להצגה.',
+    galleryEyebrow: 'רגעים שנותרו',
+    galleryHeading: 'גלריית תמונות',
+    galleryIntro: 'מבחר תמונות מאלבום הזיכרון. לחצו על תמונה לצפייה מוגדלת.',
+    galleryViewAll: 'לאלבום המלא ב־Google Photos',
+    memoriesEyebrow: 'הדים ואהבה',
+    memoriesHeading: 'מכתבים וזכרונות',
+    memoriesIntro: 'סיפורים, מכתבים וזיכרונות שנכתבו על ידי חברים, מפקדים ובני משפחה.',
+    memoriesViewAll: 'לכל המכתבים והזיכרונות',
+    memoriesEmpty: 'אין עדיין זיכרונות להצגה.',
+    videosEyebrow: 'קול ותנועה',
+    videosHeading: 'סרטונים לזכר אפרים',
+    videosIntro: 'קטעים מצולמים, שירים והספדים שנאספו כדי לזכור, להוקיר ולשתף.',
+    videosViewAll: 'לכל הסרטונים',
+    videosEmpty: 'אין סרטונים בקטגוריה זו עדיין.',
+    tabEphraim: 'אפרים',
+    tabSongs: 'שירים',
+    tabHespedim: 'הספדים',
+    articlesEyebrow: 'בתקשורת',
+    articlesHeading: 'כתבות על אפרים',
+    articlesIntro: 'אוסף כתבות ומאמרים שפורסמו על פועלו ודרכו של אפרים יכמן ז״ל.',
+    articlesRead: 'לקריאת הכתבה',
+    articlesEmpty: 'אין עדיין כתבות להצגה.',
+    formEyebrow: 'הוסיפו לדף הזיכרון',
+    formHeading: 'שלחו זיכרון או מכתב',
+    formNote: 'כל זיכרון או מכתב שנשלח עובר אישור של המשפחה לפני פרסומו באתר.',
+    formNamePlaceholder: 'שמך המלא',
+    formMessagePlaceholder: 'כתבו כאן זיכרון, סיפור קצר או מכתב לאפרים ולמשפחה...',
+    formSubmit: 'שליחת הזיכרון',
+    formSending: 'שולח...',
+    formSuccess: 'הזיכרון נשלח בהצלחה וממתין לאישור המשפחה. תודה ששיתפת.',
+    formError: 'לא הצלחנו לשלוח כרגע. אנא נסו שוב בעוד רגע.',
+    donateEyebrow: 'המשך דרכו',
+    donateHeading: 'תרומה לזכר אפרים',
+    donateText: 'תרומתכם מסייעת לקדם יוזמות חינוכיות, חברתיות וקהילתיות לזכרו של סמ״ר אפרים יכמן ז״ל – לוחם גבעתי, מנהיג ודמות מופת.',
+    donateButton: 'לתרומה לפרויקטים לזכרו',
+    footerMemory: 'לזכרו של סמ״ר אפרים יכמן ז״ל',
+    footerDates: 'כ״ו באדר תשס״ב – ט״ו בטבת תשפ״ד · 2002–2023',
+    footerNote: 'האתר הוקם באהבה על ידי משפחה וחברים.',
+    readMore: 'קראו עוד',
+    loginTitle: 'כניסת מנהל',
+    loginUser: 'שם משתמש',
+    loginPass: 'סיסמה',
+    loginBtn: 'התחברות',
+    loginErr: 'שם משתמש או סיסמה שגויים',
+  },
+  en: {
+    siteTitle: 'In Memory of Ephraim Jackman',
+    navHome: 'Home',
+    navKtavim: 'Writings',
+    navMemories: 'Letters & Memories',
+    navGallery: 'Gallery',
+    navVideos: 'Videos',
+    navArticles: 'Articles',
+    langToggle: 'עב',
+    searchPlaceholder: 'Search writings, memories, videos, or articles...',
+    searchButton: 'Search',
+    searchLoading: 'Searching...',
+    searchEmpty: 'No results found for your search.',
+    heroEyebrow: 'Staff Sgt. · Givati Brigade · 2002 – 2023',
+    heroQuote: '"True beauty is truth"',
+    heroName: 'Ephraim Jackman',
+    heroFamily: 'Son of Liat & Shmuel · Brother of Elisheva, Binyamin, Yosef, Chana, Avigail & Rivka',
+    heroDate: 'Fell in battle in Gaza · 15 Tevet 5784 (December 26, 2023) · Age 21',
+    aboutEyebrow: 'His Story',
+    aboutTitle: 'About Ephraim',
+    factBornLabel: 'Born',
+    factBornValue: 'March 10, 2002 (26 Adar 5762) · Alon Shvut',
+    factServiceLabel: 'Service',
+    factServiceValue: 'Enlisted Nov 11, 2021 · Givati Brigade',
+    factFallenLabel: 'Fell in Battle',
+    factFallenValue: 'December 26, 2023 (15 Tevet 5784) · Gaza',
+    factRestLabel: 'Resting Place',
+    factRestValue: 'Military Section, Kfar Etzion Cemetery',
+    aboutP1: 'Son of Liat and Shmuel. Born on 26 Adar 5762 (March 10, 2002) in Alon Shvut, brother to Elisheva, Binyamin, Yosef, Chana, Avigail, and Rivka.',
+    aboutP2: 'On November 11, 2021, he enlisted in the IDF and served with dedication in the Givati Brigade. Ephraim carried a rare depth of thought, an honest search for truth, and a quiet warmth that lit up those around him.',
+    aboutP3: 'Sgt. Ephraim Jackman fell in battle in Gaza on 15 Tevet 5784 (December 26, 2023) at the age of 21. He was laid to rest in the military section of the Kfar Etzion cemetery, survived by his parents and six siblings. Following his death, he was posthumously promoted to Staff Sergeant.',
+    ktavimEyebrow: 'In His Own Words',
+    ktavimHeading: "Ephraim's Writings",
+    ktavimIntro: "Thoughts, reflections, and essays written by Ephraim himself — preserved here for us to return to.",
+    ktavimViewAll: 'Read All Writings',
+    ktavimEmpty: 'No writings to display yet.',
+    galleryEyebrow: 'Selected Photographs',
+    galleryHeading: 'Photo Gallery',
+    galleryIntro: 'A curated selection from the memorial album. Select any photo to view it full screen.',
+    galleryViewAll: 'Open Full Google Photos Album',
+    memoriesEyebrow: 'Shared Stories',
+    memoriesHeading: 'Letters & Memories',
+    memoriesIntro: 'Letters, stories, and memories written by friends, fellow soldiers, and family.',
+    memoriesViewAll: 'Read All Memories',
+    memoriesEmpty: 'No memories to display yet.',
+    videosEyebrow: 'Sight & Sound',
+    videosHeading: 'Videos in Memory of Ephraim',
+    videosIntro: 'Recorded clips, songs, and eulogies gathered to remember, honor, and share his legacy.',
+    videosViewAll: 'View All Videos',
+    videosEmpty: 'No videos in this category yet.',
+    tabEphraim: 'Ephraim',
+    tabSongs: 'Songs',
+    tabHespedim: 'Eulogies',
+    articlesEyebrow: 'Press Archive',
+    articlesHeading: 'Articles About Ephraim',
+    articlesIntro: 'A collection of articles and essays published about the life and legacy of Ephraim Jackman, z"l.',
+    articlesRead: 'Read Article',
+    articlesEmpty: 'No articles to display yet.',
+    formEyebrow: 'Contribute',
+    formHeading: 'Share a Memory or Letter',
+    formNote: 'Every submission is gently reviewed by the family before appearing on the site.',
+    formNamePlaceholder: 'Your name',
+    formMessagePlaceholder: 'Share a memory, a story, or a letter for Ephraim and his family...',
+    formSubmit: 'Send Memory',
+    formSending: 'Sending...',
+    formSuccess: 'Thank you — your memory was sent and is awaiting family approval.',
+    formError: 'We could not send your message right now. Please try again shortly.',
+    donateEyebrow: 'Continuing His Legacy',
+    donateHeading: 'Donate in Memory of Ephraim',
+    donateText: 'Your gift helps sustain educational, social, and community initiatives in memory of Staff Sgt. Ephraim Jackman, z"l — Givati warrior, leader, and role model.',
+    donateButton: 'Support Projects in His Memory',
+    footerMemory: 'In loving memory of Staff Sgt. Ephraim Jackman, z"l',
+    footerDates: 'March 10, 2002 – December 26, 2023 · Alon Shvut',
+    footerNote: 'Created with love by family and friends.',
+    readMore: 'Read full piece',
+    loginTitle: 'Admin Sign In',
+    loginUser: 'Username',
+    loginPass: 'Password',
+    loginBtn: 'Sign In',
+    loginErr: 'Incorrect username or password',
+  }
+};
+
+window.esc = function (s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+};
+window.ensureHttps = function (u) {
+  if (!u) return '#';
+  const s = String(u).trim();
+  return s.startsWith('http://') ? s.replace(/^http:\/\//i, 'https://') : s;
+};
+window.getLang = function () { return localStorage.getItem('siteLang') === 'en' ? 'en' : 'he'; };
+window.t = function (k) { const l = window.getLang(); return (window.SITE_I18N[l] && window.SITE_I18N[l][k]) || window.SITE_I18N.he[k] || k; };
+window.applyI18n = function () {
+  const lang = window.getLang();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const v = window.t(el.dataset.i18n); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const v = window.t(el.dataset.i18nPlaceholder); if (v) el.placeholder = v; });
+  const btn = document.getElementById('langToggleBtn');
+  if (btn) btn.textContent = window.t('langToggle');
+};
+window.toggleLang = function () {
+  localStorage.setItem('siteLang', window.getLang() === 'he' ? 'en' : 'he');
+  window.applyI18n();
+  window.dispatchEvent(new CustomEvent('langchange'));
+};
+window.fetchWithTimeout = async function (url, opts, ms) {
+  const c = new AbortController();
+  const timer = setTimeout(() => c.abort(), ms || 5000);
+  try {
+    const r = await fetch(url, Object.assign({}, opts || {}, { signal: c.signal }));
+    clearTimeout(timer);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
+};
+window.openSearchModal = function () {
+  let m = document.getElementById('searchModal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'searchModal';
+    m.className = 'hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-start justify-center p-4 pt-20';
+    m.innerHTML = '<div class="bg-[#FAF8F5] border border-[#DFD8CD] shadow-2xl w-full max-w-2xl max-h-[78vh] flex flex-col">'
+      + '<div class="p-5 border-b border-[#DFD8CD] flex items-center gap-3">'
+      + '<form id="globalSearchForm" class="flex-1 flex gap-3 items-center">'
+      + '<input id="globalSearchInput" type="search" class="archival-input flex-1 !py-2" data-i18n-placeholder="searchPlaceholder" />'
+      + '<button type="submit" class="btn-editorial-dark !py-2 !px-5 text-sm shrink-0" data-i18n="searchButton">חיפוש</button>'
+      + '</form>'
+      + '<button id="closeSearchBtn" type="button" class="text-[#5E5951] hover:text-[#1E1C1A] text-2xl leading-none px-2">×</button>'
+      + '</div><div id="globalSearchResults" class="p-6 overflow-y-auto space-y-6"></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+    document.getElementById('closeSearchBtn').onclick = () => m.classList.add('hidden');
+    document.getElementById('globalSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('globalSearchInput').value.trim();
+      const out = document.getElementById('globalSearchResults');
+      if (!q) return;
+      out.innerHTML = '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchLoading')) + '</p>';
+      try {
+        const d = await window.fetchWithTimeout(window.API_BASE + '/api/search?q=' + encodeURIComponent(q), {}, 5000);
+        let html = '';
+        if (d.ktavim && d.ktavim.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navKtavim')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.ktavim.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-display text-lg font-bold">' + window.esc(k.title) + '</a>').join('') + '</div></div>';
+        }
+        if (d.memories && d.memories.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navMemories')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.memories.map((mem) => '<a href="memories.html" class="block py-3 text-sm">' + window.esc(mem.message).slice(0, 140) + ' — ' + window.esc(mem.name) + '</a>').join('') + '</div></div>';
+        }
+        if (d.videos && d.videos.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navVideos')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.videos.map((v) => '<a href="videos.html#' + encodeURIComponent(v.section) + '" class="block py-3 font-medium">' + window.esc(v.title) + '</a>').join('') + '</div></div>';
+        }
+        if (d.articles && d.articles.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navArticles')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.articles.map((a) => '<a href="' + window.esc(window.ensureHttps(a.url)) + '" target="_blank" rel="noopener noreferrer" class="block py-3 font-medium">' + window.esc(a.title) + '</a>').join('') + '</div></div>';
+        }
+        out.innerHTML = html || '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
+      } catch (err) {
+        const ql = q.toLowerCase();
+        const kt = window.BACKUP_KTAVIM.filter((k) => (k.title + ' ' + k.content).toLowerCase().includes(ql));
+        out.innerHTML = kt.length
+          ? '<div class="divide-y divide-[#DFD8CD]">' + kt.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-display text-lg font-bold">' + window.esc(k.title) + '</a>').join('') + '</div>'
+          : '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
+      }
+    });
+  }
+  window.applyI18n();
+  m.classList.remove('hidden');
+  document.getElementById('globalSearchInput').focus();
+};
+
+window._lbItems = []; window._lbIdx = 0;
+window.openLightbox = function (items, start) {
+  let lb = document.getElementById('galleryLightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'galleryLightbox';
+    lb.className = 'hidden fixed inset-0 z-[110] lightbox-backdrop flex flex-col items-center justify-center p-4 md:p-10';
+    lb.innerHTML = '<button id="lbClose" type="button" class="absolute top-5 end-6 text-white/80 hover:text-white text-3xl leading-none">×</button>'
+      + '<button id="lbPrev" type="button" class="absolute start-4 md:start-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">‹</button>'
+      + '<button id="lbNext" type="button" class="absolute end-4 md:end-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">›</button>'
+      + '<img id="lbImg" src="" alt="" class="max-h-[82vh] max-w-[90vw] object-contain shadow-2xl" />'
+      + '<p id="lbCaption" class="text-[#D6D0C5] text-sm mt-4 text-center max-w-xl"></p>';
+    document.body.appendChild(lb);
+    const close = () => lb.classList.add('hidden');
+    document.getElementById('lbClose').onclick = close;
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.getElementById('lbPrev').onclick = () => window.showLb(window._lbIdx - 1);
+    document.getElementById('lbNext').onclick = () => window.showLb(window._lbIdx + 1);
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') window.showLb(window._lbIdx - 1);
+      if (e.key === 'ArrowRight') window.showLb(window._lbIdx + 1);
+    });
+  }
+  window._lbItems = items;
+  window.showLb(start || 0);
+};
+window.showLb = function (idx) {
+  if (!window._lbItems.length) return;
+  window._lbIdx = (idx + window._lbItems.length) % window._lbItems.length;
+  const it = window._lbItems[window._lbIdx];
+  document.getElementById('lbImg').src = it.src;
+  document.getElementById('lbCaption').textContent = it.caption || '';
+  document.getElementById('galleryLightbox').classList.remove('hidden');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const mb = document.getElementById('mobileMenuBtn');
+  if (mb) mb.addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+  const sb = document.getElementById('openSearchBtn');
+  if (sb) sb.addEventListener('click', window.openSearchModal);
+  const lt = document.getElementById('langToggleBtn');
+  if (lt) lt.addEventListener('click', window.toggleLang);
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); window.openSearchModal(); }
+    if (e.key === 'Escape') { const sm = document.getElementById('searchModal'); if (sm) sm.classList.add('hidden'); }
+  });
+  window.applyI18n();
+});
+
     async function renderKtavim() {
-      const container = document.getElementById('ktavimFullContainer');
-      const esc = window.escapeHtml;
-      const { items } = await window.fetchCollection('/api/ktavim', 'ktavim');
-
-      if (!items.length) {
-        container.innerHTML = `<p class="text-center text-[#5E5951]">${esc(window.t('ktavimEmpty'))}</p>`;
-        return;
-      }
-
-      container.innerHTML = items.map((k) => `
-        <article id="${esc(k.title)}" class="ktav-entry scroll-mt-24">
-          <h2 class="font-serif-display text-3xl md:text-4xl font-bold text-[#1E1C1A] mb-5">${esc(k.title)}</h2>
-          <p class="text-[1.12rem] text-[#2F2C28] leading-[1.95] whitespace-pre-line">${esc(k.content)}</p>
-        </article>
-      `).join('');
-
+      const el = document.getElementById('ktavimFullContainer');
+      let items = window.BACKUP_KTAVIM;
+      try {
+        const live = await window.fetchWithTimeout(window.API_BASE + '/api/ktavim', {}, 5000);
+        if (Array.isArray(live) && live.length) items = live;
+      } catch (e) {}
+      el.innerHTML = items.map((k) =>
+        '<article id="' + window.esc(k.title) + '" class="ktav-entry scroll-mt-24">'
+        + '<h2 class="font-serif-display text-3xl md:text-4xl font-bold text-[#1E1C1A] mb-5">' + window.esc(k.title) + '</h2>'
+        + '<p class="text-[1.12rem] text-[#2F2C28] leading-[1.95] whitespace-pre-line">' + window.esc(k.content) + '</p></article>'
+      ).join('');
       const anchor = decodeURIComponent(window.location.hash.slice(1));
-      if (anchor) {
-        const target = document.getElementById(anchor);
-        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-      }
+      if (anchor) { const t = document.getElementById(anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 150); }
     }
     document.addEventListener('DOMContentLoaded', renderKtavim);
-    window.addEventListener('langchange', renderKtavim);
   </script>
-</body>
-</html>
+</body></html>
