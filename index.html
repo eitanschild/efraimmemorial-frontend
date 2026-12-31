@@ -1,724 +1,322 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he">
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>אתר זיכרון לאפרים יכמן</title>
-  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <meta name="google-site-verification" content="Lq_h1RHzLvfgjrdugE46N2NgIUKQkTbzbT9cofpJcQo" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אתר זיכרון לאפרים יכמן ז״ל</title>
+  <meta name="description" content="אתר זיכרון לסמ״ר אפרים יכמן ז״ל, לוחם גבעתי שנפל בקרב בעזה." />
+  <meta property="og:title" content="אתר זיכרון לאפרים יכמן ז״ל" />
+  <meta property="og:description" content="״היופי האמיתי הוא האמת״ — כתבים, תמונות, זיכרונות וסרטונים לזכרו." />
+  <meta property="og:image" content="https://www.ephraimjackman.com/images/ephraim.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            givati: '#5C1A7A'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body {
-      background-image: url('https://www.transparenttextures.com/patterns/white-wall.png');
-      background-repeat: repeat;
-      background-color: #fefefe;
-      font-family: 'Assistant', sans-serif;
-    }
-  </style>
-  <style>
-    #google_translate_element select {
-      padding: 4px;
-      border-radius: 4px;
-      border: 1px solid #ccc;
-      font-size: 0.9rem;
-    }
-  </style>
-
-  <style>
-    @keyframes zoom {
-      0% { transform: scale(1.05); }
-      100% { transform: scale(1.1); }
-    }
-
-      .animate-[zoom_30s_ease-in-out_infinite_alternate]
-      {
-    animation: zoom 30s ease-in-out infinite alternate;
-    }
-
-     @keyframes fade-in {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-fade-in {
-      animation: fade-in 1.2s ease-out;
-    }
-  </style>
-
-
-  <style>
-    .goog-te-banner-frame.skiptranslate {
-      display: none !important;
-    }
-    body {
-      top: 0 !important;
-    }
-    #custom-translate-btn {
-      z-index: 9999 !important;
-    }
-  </style>
-
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'he',
-        includedLanguages: 'en',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-  </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>  
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="text-gray-800">
+<body>
+  <div id="site-header"></div>
 
-<!-- Navbar -->
-<nav class="bg-white/80 backdrop-blur-md border-b border-gray-300 shadow-sm sticky top-0 z-50">
-  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between relative flex-nowrap overflow-x-auto">
+  <!-- Full-Bleed Editorial Hero -->
+  <section class="relative min-h-[88vh] flex items-center justify-center bg-cover bg-center text-[#FAF8F5] px-6 py-20"
+           style="background-image: linear-gradient(180deg, rgba(16,20,26,0.52) 0%, rgba(16,20,26,0.78) 100%), url('images/hero-bg.jpg'); background-position: center 22%;">
+    <div class="max-w-3xl mx-auto text-center space-y-6 fade-in">
+      <p class="text-xs md:text-sm tracking-[0.16em] uppercase text-[#DFC498] font-medium" data-i18n="heroEyebrow"></p>
 
-    <!-- Mobile: ☰ menu toggle -->
-    <button id="menuToggle" class="md:hidden text-xl font-bold text-blue-900">☰</button>
-
-    <!-- Mobile: center לזכרו -->
-    <a href="login.html"
-       class="md:hidden absolute left-1/2 -translate-x-1/2 font-bold text-blue-900 hover:text-blue-700 text-sm sm:text-base whitespace-nowrap">
-      לזכרו של אפרים יכמן
-    </a>
-
-    <!-- Mobile: search icon -->
-    <button id="searchMobileBtn" class="md:hidden text-xl hover:text-blue-700 text-blue-900">🔍</button>
-
-    <!-- Desktop layout -->
-    <div class="hidden md:flex items-center justify-between w-full">
-
-      <!-- Right: nav links -->
-      <div class="flex gap-6 text-blue-900 font-bold text-sm sm:text-base md:text-lg">
-        <a href="index.html" class="hover:text-blue-700">דף הבית</a>
-        <a href="ktavim.html" class="hover:text-blue-700">כתבי אפרים</a>
-        <a href="memories.html" class="hover:text-blue-700">מכתבים וזכרונות</a>
-        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700">גלריה</a>
-        <a href="videos.html" class="hover:text-blue-700">סרטונים</a>
-        <a href="articles.html">כתבות</a>
-      </div>
-
-      <!-- Left: לזכרו + search (desktop) -->
-      <div class="flex items-center gap-4">
-        <a href="login.html" class="font-bold text-blue-900 hover:text-blue-700 whitespace-nowrap">לזכרו של אפרים יכמן</a>
-        <button id="searchDesktopBtn" class="text-xl hover:text-blue-700 text-blue-900">🔍</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile dropdown nav -->
-  <div id="navLinks" class="md:hidden hidden flex-col bg-white text-blue-900 font-bold text-sm sm:text-base shadow-md px-4 pb-4 space-y-2">
-    <a href="index.html" class="block hover:text-blue-700">דף הבית</a>
-    <a href="ktavim.html" class="block hover:text-blue-700">כתבי אפרים</a>
-    <a href="memories.html" class="block hover:text-blue-700">מכתבים וזכרונות</a>
-    <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="block hover:text-blue-700">גלריה</a>
-    <a href="videos.html" class="block hover:text-blue-700">סרטונים</a>
-    <a href="articles.html">כתבות</a>
-  </div>
-</nav>
-
-<!-- Search Dropdowns -->
-
-<!-- Desktop Search Dropdown -->
-<div id="desktopSearchDropdown" class="hidden bg-blue-100 px-4 py-6">
-  <div class="max-w-4xl mx-auto">
-    <input type="text" id="desktopSearchInput" placeholder="חיפוש בכל האתר..."
-      class="w-full p-3 text-right rounded-lg border border-blue-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-  </div>
-</div>
-
-<!-- Mobile Search Dropdown -->
-<div id="mobileSearchDropdown" class="hidden bg-blue-100 px-4 py-6 md:hidden">
-  <div class="max-w-4xl mx-auto">
-    <input type="text" id="mobileSearchInput" placeholder="חיפוש בכל האתר..."
-      class="w-full p-3 text-right rounded-lg border border-blue-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-  </div>
-</div>
-
-<div id="searchResults" class="max-w-4xl mx-auto space-y-8"></div>
- 
-
-<!-- Hero -->
-<section class="relative h-[70vh] sm:h-[90vh] overflow-hidden">
-  <!-- Animated background image with vignette -->
-  <div class="absolute inset-0 animate-[zoom_30s_ease-in-out_infinite_alternate] bg-center bg-cover z-0 will-change-transform"
-    style="background-image: radial-gradient(rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.75) 100%), url('https://efraimemorial-production.up.railway.app/uploads/hero-bg.jpg'); background-position: center top;">
-  </div>
-
-
-
-  <!-- Translate Button -->
-  <button id="custom-translate-btn"
-    class="absolute top-4 left-4 z-50 bg-white text-blue-900 border border-blue-900 px-3 py-1 rounded hover:bg-blue-900 hover:text-white transition shadow-md">
-    En
-  </button>
-
- 
-  
-
-  <!-- Content -->
-  <div class="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4 sm:px-6 animate-fade-in">
-
-    <!-- Image -->
-    <a href="/login.html" title="כניסת מנהל">
-      <img alt="אפרים יכמן"
-        class="w-40 h-40 rounded-full border-4 border-white shadow-lg mb-6 hover:ring-4 hover:ring-white/50 transition"
-        src="images/ephraim.jpg" />
-    </a>
-
-    <!-- Quote -->
-    <p class="text-base sm:text-xl font-semibold mb-4 italic drop-shadow" style="font-family:'Varela Round', sans-serif;">
-      "היופי האמיתי הוא האמת"
-    </p>
-
-    <!-- Name -->
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-wide drop-shadow-lg">
-      אפרים יכמן
-    </h1>
-
-    <!-- Details -->
-    <p class="text-sm sm:text-lg leading-relaxed max-w-xl drop-shadow-md">
-      בן ליאת ושמואל, אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה<br />
-      נפל בקרב בעזה, ט"ו בטבת תשפ"ד (26.12.2023), בן 21 בנופלו
-    </p>
-  </div>
-  <!-- Scroll Cue (add this inside your <section> but outside the main content div) -->
-  <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 animate-bounce text-white text-2xl opacity-70 pointer-events-none">
-   ↓
-  </div>
-
-</section>
-
-
-<script>
-async function loadKtavim() {
-  const res = await fetch('https://efraimemorial-production.up.railway.app/api/ktavim');
-  const ktavim = await res.json();
-  const container = document.getElementById('ktavimContainer');
-  container.innerHTML = '';
-
-  if (!ktavim.length) {
-    container.innerHTML = '<p class="text-center text-gray-600">אין עדיין כתבים להצגה.</p>';
-    return;
-  }
-
-  ktavim.reverse().slice(0, 2).forEach((k, i) => {
-    const div = document.createElement('div');
-    div.className = 'bg-gray-100 p-6 rounded-xl shadow-lg';
-
-    if (i === 0) {
-      div.innerHTML = `
-        <h3 class="text-xl font-bold text-gray-800 mb-4">${k.title}</h3>
-        <p class="text-lg text-gray-700 leading-relaxed whitespace-pre-line">${k.content}</p>
-      `;
-    } else {
-      const short = k.content.length > 500 ? k.content.substring(0, 500) + "..." : k.content;
-      div.innerHTML = `
-        <h3 class="text-xl font-bold text-gray-800 mb-4">${k.title}</h3>
-        <p class="text-lg text-gray-700 leading-relaxed whitespace-pre-line" id="ktav-preview-${i}" data-expanded="false">${short}</p>
-      `;
-    }
-
-    container.appendChild(div);
-  });
-}
-
-
-  function toggleKtav(index, fullText) {
-    const p = document.getElementById(`ktav-preview-${index}`);
-    const isExpanded = p.dataset.expanded === "true";
-
-    if (!isExpanded) {
-      p.innerText = fullText;
-      p.dataset.expanded = "true";
-    } else {
-      p.innerText = fullText.length > 500 ? fullText.substring(0, 500) + "..." : fullText;
-      p.dataset.expanded = "false";
-    }
-  }
-
-  loadKtavim();
-</script>
-
-<!-- About Ephraim Section -->
-<section class="relative py-20 px-6 bg-gradient-to-b from-gray-100 to-gray-200 overflow-hidden">
-  <!-- Subtle decorative background -->
-<!-- Full-width decorative background -->
-<div class="absolute inset-0 opacity-10 bg-[url('/images/givati.jpg')] bg-no-repeat bg-center bg-cover pointer-events-none"></div>
-  <div class="relative max-w-4xl mx-auto text-center animate-fade-in">
-    <h2 class="text-4xl md:text-5xl font-bold text-blue-900 mb-8 tracking-tight drop-shadow-sm">
-      אודות אפרים
-    </h2>
-
-    <div class="bg-white bg-opacity-80 rounded-xl shadow-xl p-8 md:p-10 backdrop-blur-sm border border-blue-200">
-      <p class="text-xl leading-relaxed text-gray-800 space-y-4">
-        בנם של ליאת ושמואל. נולד ביום כ"ו באדר תשס"ב (10.3.2002) באלון שבות. אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה.<br><br>
-        ביום 11.11.2021 התגייס לצה"ל ושירת בחטיבת גבעתי.
-      </p>
-
-      <blockquote class="mt-6 mb-6 px-6 py-4 text-blue-900 text-xl italic border-r-4 border-blue-700 text-right font-semibold bg-blue-50 rounded">
-        סמל אפרים יכמן נפל בקרב ביום ט"ו בטבת תשפ"ד (26.12.2023)
-      </blockquote>
-
-      <p class="text-xl leading-relaxed text-gray-800 space-y-4">
-        בן עשרים ואחת בנופלו. הוא הובא למנוחות בחלקה הצבאית בבית העלמין כפר עציון. הותיר אחריו הורים ושישה אחים.<br>
-        לאחר נפילתו הועלה לדרגת סמל ראשון.
-      </p>
-    </div>
-  </div>
-</section>
-
-<style>
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-  animation: fade-in 1.2s ease-out;
-}
-</style>
-
-<!-- Ephraim's Writings Section -->
-<section id="ktavim" class="py-10 px-6 bg-[url('https://www.transparenttextures.com/patterns/notebook-dark.png')] bg-repeat bg-white/90">
-<div class="max-w-5xl mx-auto">
-<h2 class="text-2xl md:text-4xl font-bold text-blue-900 mb-10 text-center">כתבי אפרים</h2>
-<div class="grid gap-6 md:grid-cols-2 mb-8" id="ktavimContainer"></div>
-<div class="text-center">
-<a class="inline-block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" href="ktavim.html">
-        לצפייה בכל הכתבים
+      <!-- Secret admin link preserved on portrait -->
+      <a href="login.html" class="inline-block my-2" aria-label="Ephraim Jackman">
+        <img src="images/ephraim.jpg" alt="אפרים יכמן" class="hero-portrait w-40 h-40 md:w-48 md:h-48 rounded-full object-cover mx-auto" />
       </a>
-</div>
-</div>
-</section>
 
-<!-- Gallery Preview -->
-<section id="gallery" class="py-10 px-6" style="background-color: transparent;">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold text-blue-900 mb-10 text-center">גלריית תמונות</h2>
+      <h1 class="font-serif-display text-5xl md:text-7xl font-bold tracking-tight leading-none" data-i18n="heroName"></h1>
 
-    <div id="homepageGallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-      <!-- Images will be injected here -->
-    </div>
-
-    <div class="text-center mt-6">
-      <a class="inline-block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
-         href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3"
-         target="_blank" rel="noopener noreferrer">
-        לצפייה בכל התמונות
-      </a>
-    </div>
-  </div>
-</section>
-
-<script>
-  async function loadHomepageGallery() {
-    const container = document.getElementById('homepageGallery');
-    container.innerHTML = '';
-
-    try {
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/static-gallery');
-      const images = await res.json();
-      const limited = images.slice(0, 6); // max 6 slots
-
-      limited.forEach((img, index) => {
-        const div = document.createElement('div');
-        div.className = 'relative group';
-
-        const imageEl = document.createElement('img');
-        imageEl.src = `https://efraimemorial-production.up.railway.app/static-gallery/${img.filename}`;
-        imageEl.alt = `תמונה ${index + 1}`;
-        imageEl.className = 'w-full h-64 object-cover rounded shadow';
-
-        const caption = document.createElement('div');
-        caption.className = 'absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-sm px-2 py-1 rounded-b opacity-0 group-hover:opacity-100 transition';
-        caption.innerHTML = `<div>${img.caption || ''}</div><div class="text-xs">${img.uploader || ''}</div>`;
-
-        div.appendChild(imageEl);
-        div.appendChild(caption);
-        container.appendChild(div);
-      });
-
-    } catch (err) {
-      container.innerHTML = '<p class="text-center text-red-600 col-span-3">שגיאה בטעינת התמונות</p>';
-      console.error('❌ Failed to load gallery:', err);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', loadHomepageGallery);
-</script>
-
-
-  </script>
-  
-<!-- Letters & Memories Section -->
-<section id="memories" class="py-10 px-6 bg-[url('https://www.transparenttextures.com/patterns/notebook-dark.png')] bg-repeat bg-white/90">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold text-blue-900 mb-10 text-center">מכתבים וזכרונות</h2>
-
-    <!-- Memories Grid -->
-    <div id="memoriesFullContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-
-    <!-- View All Button -->
-    <div class="text-center mt-8">
-      <a class="inline-block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" href="memories.html">
-        לצפייה בכל המכתבים
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Script to Load Memories -->
-<script>
-  async function loadMemories() {
-    const res = await fetch('https://efraimemorial-production.up.railway.app/api/memories/approved');
-    const memories = await res.json();
-    const container = document.getElementById('memoriesFullContainer');
-    container.innerHTML = '';
-
-    if (memories.length === 0) {
-      container.innerHTML = '<p class="text-center text-gray-600 col-span-full">אין עדיין זיכרונות מאושרים להצגה.</p>';
-      return;
-    }
-
-    memories.reverse().slice(0, 4).forEach(mem => {
-      const div = document.createElement('div');
-      div.className = 'bg-white p-6 rounded-xl shadow text-right';
-      div.innerHTML = `
-        <p class="text-lg leading-relaxed mb-4 whitespace-pre-line text-gray-800">${mem.message}</p>
-        <p class="text-sm text-gray-600 text-left mt-2">– ${mem.name}</p>
-      `;
-      container.appendChild(div);
-    });
-  }
-
-  loadMemories();
-</script>
-
-<!--video section-->
-
-<section id="videos" class="py-14 px-6" style="background-image: url('https://www.transparenttextures.com/patterns/white-wall.png'); background-repeat: repeat;">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-2xl md:text-4xl font-bold text-blue-900 mb-10 text-center">סרטונים לזכר אפרים</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Video 1 -->
-      <div class="w-full h-64 rounded-xl overflow-hidden shadow bg-black">
-        <iframe class="w-full h-full" 
-                src="https://www.youtube.com/embed/ZpiBhteibZM" 
-                title="סרטון 1 לזכר אפרים" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-        </iframe>
+      <div class="flex items-center justify-center gap-4 py-1">
+        <span class="w-10 h-px bg-[#DFC498]/60"></span>
+        <span class="candle-flame" aria-hidden="true"></span>
+        <span class="w-10 h-px bg-[#DFC498]/60"></span>
       </div>
 
-      <!-- Video 2 -->
-      <div class="w-full h-64 rounded-xl overflow-hidden shadow bg-black">
-        <iframe class="w-full h-full" 
-                src="https://www.youtube.com/embed/LEJ2h6bgmoM" 
-                title="סרטון 2 לזכר אפרים" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-        </iframe>
+      <p class="font-serif-display italic text-2xl md:text-3xl text-[#F0EBE2] font-normal" data-i18n="heroQuote"></p>
+      <p class="text-base md:text-lg text-[#E0D9CE] balanced max-w-xl mx-auto font-light" data-i18n="heroFamily"></p>
+      <p class="text-sm text-[#DFC498] font-medium pt-1" data-i18n="heroDate"></p>
+
+      <div class="pt-6">
+        <a href="#about" aria-label="Scroll down" class="inline-flex flex-col items-center gap-1 text-[#FAF8F5]/70 hover:text-[#FAF8F5] transition">
+          <span class="w-px h-10 bg-current opacity-60"></span>
+          <span class="text-sm">↓</span>
+        </a>
       </div>
     </div>
+  </section>
 
-    <!-- View All Button -->
-    <div class="text-center mt-8">
-      <a class="inline-block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition" href="videos.html">
-        לצפייה בכל הסרטונים
-      </a>
-    </div>
-  </div>
-</section>
-
-
- <!-- Upload + Memory Forms with Spinners -->
-<script>
-  window.addEventListener('DOMContentLoaded', () => {
-    async function loadMemoriesPreview() {
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/memories/approved');
-      const data = await res.json();
-      const container = document.getElementById('memoriesPreview');
-      if (!container) return;
-      container.innerHTML = '';
-      if (data.length === 0) {
-        container.innerHTML = '<p class="text-center text-gray-500">אין זיכרונות להצגה כרגע.</p>'; return;
-      }
-      data.reverse().slice(0, 4).forEach(mem => {
-        const div = document.createElement('div');
-        div.className = 'bg-gray-100 p-6 rounded-xl shadow';
-        div.innerHTML = `
-          <h3 class="text-xl font-bold text-gray-800 mb-2">${mem.name}</h3>
-          <p class="text-md text-gray-700 whitespace-pre-line leading-relaxed">${mem.message}</p>
-        `;
-        container.appendChild(div);
-      });
-    }
-    loadMemoriesPreview();
-  });
-  </script>
-  
-<!-- Memory Submission Section -->
-<section class="py-10 px-6 bg-white">
-  <div class="max-w-2xl mx-auto">
-    <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-6 text-center">שלחו זיכרון או מכתב</h2>
-    <form class="bg-gray-50 p-6 rounded-xl shadow space-y-4" id="memoryForm">
-      <input class="w-full p-3 border rounded-lg" id="name" name="name" placeholder="שמך" required type="text" />
-      <textarea class="w-full p-3 border rounded-lg" id="message" name="message" placeholder="זיכרון או מכתב..." required rows="4"></textarea>
-      <button class="w-full bg-blue-900 text-white py-3 rounded-lg hover:bg-blue-900 transition" type="submit">שלח זיכרון</button>
-      <div id="memoryLoading" class="flex justify-center items-center gap-2 text-blue-600 text-center hidden">
-        <svg class="animate-spin h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-        </svg>
-        שולח זיכרון...
-      </div>
-      <p class="text-green-600 text-center mt-4 hidden" id="memoryResponse">הזיכרון נשלח וממתין לאישור</p>
-    </form>
-  </div>
-</section>
-
-<script>
-  const memoryForm = document.getElementById('memoryForm');
-  memoryForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    document.getElementById('memoryLoading').classList.remove('hidden');
-    const name = document.getElementById('name').value;
-    const message = document.getElementById('message').value;
-    const res = await fetch('https://efraimemorial-production.up.railway.app/api/memories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, message })
-    });
-    document.getElementById('memoryLoading').classList.add('hidden');
-    if (res.ok) {
-      document.getElementById('memoryResponse').classList.remove('hidden');
-      memoryForm.reset();
-    } else {
-      alert('שגיאה בשליחת הזיכרון');
-    }
-  });
-</script>
-
-  </script>
-  <!-- Donation Section -->
-<section class="py-16 px-6 bg-blue-50 border-t border-blue-200">
-  <div class="max-w-4xl mx-auto text-center space-y-6">
-    <h2 class="text-2xl md:text-3xl font-bold text-blue-900">תרומה לזכר אפרים</h2>
-    <p class="text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
-      תרומתכם תעזור לקדם יוזמות חינוכיות, חברתיות וקהילתיות שנעשות לזכרו של אפרים יכמן ז״ל – לוחם גבעתי, מנהיג ודמות מופת.
-    </p>
-    <a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target=" 
-    ₪ 500,000"
-       class="inline-block bg-blue-900 hover:bg-blue-800 text-white text-lg font-semibold px-6 py-3 rounded-lg transition">
-      לתרומה לפרויקטים לזכרו של אפרים
-    </a>
-  </div>
-</section>
-
-<script>
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-
-  menuToggle?.addEventListener('click', () => {
-    navLinks.classList.toggle('hidden');
-  });
-</script>
-
-
-<script>
-  const desktopBtn = document.getElementById('searchDesktopBtn');
-  const mobileBtn = document.getElementById('searchMobileBtn');
-  const desktopDropdown = document.getElementById('desktopSearchDropdown');
-  const mobileDropdown = document.getElementById('mobileSearchDropdown');
-  const desktopInput = document.getElementById('desktopSearchInput');
-  const mobileInput = document.getElementById('mobileSearchInput');
-  const resultsContainer = document.getElementById('searchResults');
-
-  // Toggle dropdowns
-  desktopBtn?.addEventListener('click', () => {
-    desktopDropdown.classList.toggle('hidden');
-    mobileDropdown.classList.add('hidden');
-    desktopInput?.focus();
-  });
-
-  mobileBtn?.addEventListener('click', () => {
-    mobileDropdown.classList.toggle('hidden');
-    desktopDropdown.classList.add('hidden');
-    mobileInput?.focus();
-  });
-
-  // Render results
-  function renderResults(data, query) {
-    const highlight = (text) =>
-      text.replace(new RegExp(`(${query})`, 'gi'), '<mark class="bg-yellow-300">$1</mark>');
-
-    const getSnippet = (text) => {
-      const index = text.toLowerCase().indexOf(query.toLowerCase());
-      if (index === -1) return '';
-      const start = Math.max(0, index - 30);
-      const end = Math.min(text.length, index + 70);
-      return '...' + highlight(text.substring(start, end)) + '...';
-    };
-
-    resultsContainer.innerHTML = '';
-
-    if (data.ktavim?.length) {
-      resultsContainer.innerHTML += `
+  <!-- About / Biography Spread -->
+  <section id="about" class="paper-section py-24 md:py-32 px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
+      <div class="md:col-span-4 space-y-6">
         <div>
-          <h3 class="text-xl font-bold text-blue-900 mb-2">✍️ כתבים</h3>
-          <ul class="space-y-3">
-            ${data.ktavim.map(k => `
-              <li class="bg-white p-4 rounded-xl shadow text-right">
-                <a href="ktavim.html#${encodeURIComponent(k.title)}" class="text-blue-800 font-semibold hover:underline text-lg block">${k.title}</a>
-                <p class="text-sm text-gray-700 mt-1">${getSnippet(k.content)}</p>
-              </li>
-            `).join('')}
-          </ul>
-        </div>`;
-    }
+          <p class="eyebrow mb-2" data-i18n="aboutEyebrow"></p>
+          <h2 class="font-serif-display text-4xl font-bold text-[#1E1C1A]" data-i18n="aboutTitle"></h2>
+          <span class="hairline-short mt-4"></span>
+        </div>
 
-    if (data.memories?.length) {
-      resultsContainer.innerHTML += `
+        <dl class="space-y-4 pt-2 border-t border-[#DFD8CD] text-sm">
+          <div class="pt-3">
+            <dt class="text-[#878076] text-xs mb-0.5" data-i18n="factBornLabel"></dt>
+            <dd class="text-[#1E1C1A] font-medium" data-i18n="factBornValue"></dd>
+          </div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3">
+            <dt class="text-[#878076] text-xs mb-0.5" data-i18n="factServiceLabel"></dt>
+            <dd class="text-[#1E1C1A] font-medium" data-i18n="factServiceValue"></dd>
+          </div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3">
+            <dt class="text-[#878076] text-xs mb-0.5" data-i18n="factFallenLabel"></dt>
+            <dd class="text-[#1E1C1A] font-medium" data-i18n="factFallenValue"></dd>
+          </div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3">
+            <dt class="text-[#878076] text-xs mb-0.5" data-i18n="factRestLabel"></dt>
+            <dd class="text-[#1E1C1A] font-medium" data-i18n="factRestValue"></dd>
+          </div>
+        </dl>
+
+        <div class="pt-2 flex items-center gap-3">
+          <img src="images/givati.jpg" alt="חטיבת גבעתי" class="w-10 h-10 rounded-full object-cover border border-[#DFD8CD]" />
+          <span class="text-xs text-[#5E5951]">חטיבת גבעתי · Givati Brigade</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-8 space-y-6 text-lg md:text-[1.18rem] leading-[1.9] text-[#2F2C28] font-normal">
+        <p data-i18n="aboutP1"></p>
+        <p data-i18n="aboutP2"></p>
+        <p data-i18n="aboutP3"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writings Anthology Preview -->
+  <section id="ktavim" class="stone-section py-24 md:py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="ktavimEyebrow"></p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="ktavimHeading"></h2>
+          <p class="text-[#5E5951] text-base md:text-lg pt-1" data-i18n="ktavimIntro"></p>
+        </div>
+        <a href="ktavim.html" class="btn-editorial self-start md:self-auto" data-i18n="ktavimViewAll"></a>
+      </div>
+
+      <div id="ktavimPreview" class="grid gap-x-12 gap-y-4 grid-cols-1 md:grid-cols-2">
+        <div class="skeleton h-44"></div>
+        <div class="skeleton h-44"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Museum-style Photo Gallery Preview -->
+  <section id="gallery" class="paper-section py-24 md:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="galleryEyebrow"></p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="galleryHeading"></h2>
+          <p class="text-[#5E5951] text-base" data-i18n="galleryIntro"></p>
+        </div>
+        <a id="galleryAlbumLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial self-start md:self-auto" data-i18n="galleryViewAll"></a>
+      </div>
+
+      <div id="galleryPreview" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        <div class="skeleton aspect-[4/3]"></div>
+        <div class="skeleton aspect-[4/3]"></div>
+        <div class="skeleton aspect-[4/3]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letters & Memories Pull-Quotes -->
+  <section id="memories" class="stone-section py-24 md:py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="memoriesEyebrow"></p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="memoriesHeading"></h2>
+          <p class="text-[#5E5951] text-base" data-i18n="memoriesIntro"></p>
+        </div>
+        <a href="memories.html" class="btn-editorial self-start md:self-auto" data-i18n="memoriesViewAll"></a>
+      </div>
+
+      <div id="memoriesPreview" class="grid gap-12 grid-cols-1 md:grid-cols-2">
+        <div class="skeleton h-40"></div>
+        <div class="skeleton h-40"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Cinema Video Band -->
+  <section id="videos" class="cinema-section py-24 md:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="videosEyebrow"></p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#FAF8F5]" data-i18n="videosHeading"></h2>
+          <p class="text-[#B7B0A4] text-base" data-i18n="videosIntro"></p>
+        </div>
+        <a href="videos.html" class="btn-editorial-light self-start md:self-auto" data-i18n="videosViewAll"></a>
+      </div>
+
+      <div class="grid gap-8 grid-cols-1 md:grid-cols-2">
+        <div class="aspect-video bg-black overflow-hidden border border-white/10">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/ZpiBhteibZM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="aspect-video bg-black overflow-hidden border border-white/10">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/LEJ2h6bgmoM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet Letter Submission Desk -->
+  <section id="share-memory" class="paper-section py-24 md:py-28 px-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center space-y-3 mb-12">
+        <p class="eyebrow" data-i18n="formEyebrow"></p>
+        <h2 class="font-serif-display text-4xl font-bold text-[#1E1C1A]" data-i18n="formHeading"></h2>
+        <p class="text-sm text-[#5E5951]" data-i18n="formNote"></p>
+      </div>
+
+      <form id="memoryForm" class="space-y-8">
         <div>
-          <h3 class="text-xl font-bold text-blue-900 mb-2 mt-8">💌 זיכרונות</h3>
-          <ul class="space-y-3">
-            ${data.memories.map((m, i) => `
-              <li class="bg-white p-4 rounded-xl shadow text-right">
-                <a href="memories.html#memory-${i}" class="font-bold text-blue-800 hover:underline">${m.name}</a>
-                <p class="text-sm text-gray-700 mt-1">${getSnippet(m.message)}</p>
-              </li>
-            `).join('')}
-          </ul>
-        </div>`;
-    }
-
-    if (data.videos?.length) {
-      resultsContainer.innerHTML += `
+          <input type="text" id="senderName" required class="archival-input" data-i18n-placeholder="formNamePlaceholder" />
+        </div>
         <div>
-          <h3 class="text-xl font-bold text-blue-900 mb-2 mt-8">🎥 סרטונים</h3>
-          <ul class="space-y-3">
-            ${data.videos.map(v => `
-              <li class="bg-white p-4 rounded-xl shadow text-right">
-                <a href="videos.html#${v.section}" class="text-blue-800 font-semibold hover:underline block">${highlight(v.title)}</a>
-              </li>
-            `).join('')}
-          </ul>
-        </div>`;
-    }
-  }
+          <textarea id="memoryMessage" rows="5" required class="archival-input resize-y" data-i18n-placeholder="formMessagePlaceholder"></textarea>
+        </div>
+        <div class="text-center pt-2">
+          <button type="submit" id="memorySubmitBtn" class="btn-editorial-dark px-10" data-i18n="formSubmit"></button>
+        </div>
+        <p id="memoryStatus" class="hidden text-center text-sm font-medium"></p>
+      </form>
+    </div>
+  </section>
 
-  // Shared input logic
-  [desktopInput, mobileInput].forEach(input => {
-    input?.addEventListener('input', async () => {
-      const query = input.value.trim();
-      if (!query) {
-        resultsContainer.innerHTML = '';
-        return;
-      }
+  <!-- Legacy & Donation Band -->
+  <section id="donate" class="stone-section py-20 px-6">
+    <div class="max-w-2xl mx-auto text-center space-y-5">
+      <p class="eyebrow" data-i18n="donateEyebrow"></p>
+      <h2 class="font-serif-display text-3xl md:text-4xl font-bold text-[#1E1C1A]" data-i18n="donateHeading"></h2>
+      <p class="text-base md:text-lg text-[#5E5951] leading-relaxed balanced" data-i18n="donateText"></p>
+      <div class="pt-3">
+        <a id="donateLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial-dark" data-i18n="donateButton"></a>
+      </div>
+    </div>
+  </section>
 
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/search?q=' + encodeURIComponent(query));
-      const data = await res.json();
-      renderResults(data, query);
-    });
-  });
-</script>
+  <div id="site-footer"></div>
 
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('galleryAlbumLink').href = window.GOOGLE_PHOTOS_URL;
+      document.getElementById('donateLink').href = window.DONATE_URL;
 
-<!-- Hidden container for Google Translate -->
-<div id="google_translate_element" style="display: none;"></div>
+      async function loadPreviews() {
+        const esc = window.escapeHtml;
 
-<script>
-  let isTranslationInitialized = false;
-
-  function applyTranslation(lang) {
-    const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-    }
-  }
-
-  function updateButtonLabel(lang) {
-    const btn = document.getElementById('custom-translate-btn');
-    if (!btn) return;
-    btn.textContent = lang === 'he' ? 'EN' : 'HE';
-  }
-
-  function initGoogleTranslate() {
-    if (isTranslationInitialized) return;
-
-    const script = document.createElement('script');
-    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    document.head.appendChild(script);
-
-    window.googleTranslateElementInit = function () {
-      isTranslationInitialized = true;
-
-      new google.translate.TranslateElement({
-        pageLanguage: 'he',
-        includedLanguages: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
-
-      const tryApply = setInterval(() => {
-        const combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-          const savedLang = localStorage.getItem('language') || 'he';
-          if (savedLang === 'en') {
-            applyTranslation('en');
-          }
-          updateButtonLabel(savedLang);
-          clearInterval(tryApply);
-        }
-      }, 300);
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initGoogleTranslate();
-
-    const btn = document.getElementById('custom-translate-btn');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const currentLang = localStorage.getItem('language') || 'he';
-        const newLang = currentLang === 'he' ? 'en' : 'he';
-        localStorage.setItem('language', newLang);
-
-        if (newLang === 'en') {
-          applyTranslation('en');
-          updateButtonLabel('en');
+        // Writings (2 featured anthology pieces)
+        const { items: ktavim } = await window.fetchCollection('/api/ktavim', 'ktavim');
+        const kEl = document.getElementById('ktavimPreview');
+        if (!ktavim.length) {
+          kEl.innerHTML = `<p class="text-[#5E5951] col-span-full">${esc(window.t('ktavimEmpty'))}</p>`;
         } else {
-          // Reload the page to remove Google Translate frame
-          updateButtonLabel('he');
-          location.reload();
+          kEl.innerHTML = ktavim.slice(0, 2).map((k) => `
+            <a href="ktavim.html#${encodeURIComponent(k.title)}" class="ktav-entry block group">
+              <h3 class="font-serif-display text-2xl md:text-3xl font-bold text-[#1E1C1A] group-hover:text-[#563263] transition mb-3">${esc(k.title)}</h3>
+              <p class="text-[#4A4640] leading-[1.8] line-clamp-4 whitespace-pre-line mb-4">${esc(k.content)}</p>
+              <span class="text-xs tracking-wider uppercase font-semibold text-[#B08E5B] group-hover:text-[#1E1C1A] transition">${esc(window.t('readMore'))}</span>
+            </a>
+          `).join('');
+        }
+
+        // Gallery (6 museum tiles + Lightbox viewer)
+        const { items: gallery } = await window.fetchCollection('/api/static-gallery', 'gallery');
+        const gEl = document.getElementById('galleryPreview');
+        const lbItems = gallery.slice(0, 6).map((item, idx) => ({
+          src: window.resolveGalleryUrl(item),
+          fallback: `images/gallery/fallback-${(idx % 6) + 1}.jpg`,
+          caption: item.caption || ''
+        }));
+
+        gEl.innerHTML = lbItems.map((item, idx) => `
+          <div class="gallery-tile aspect-[4/3]" data-idx="${idx}">
+            <img src="${esc(item.src)}" alt="${esc(item.caption || 'אפרים יכמן')}" loading="lazy"
+                 onerror="this.onerror=null;this.src='${item.fallback}'" />
+          </div>
+        `).join('');
+
+        gEl.querySelectorAll('.gallery-tile').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            const idx = Number(tile.dataset.idx);
+            const activeItems = [...gEl.querySelectorAll('img')].map((img, i) => ({
+              src: img.currentSrc || img.src,
+              caption: lbItems[i].caption
+            }));
+            window.openGalleryLightbox(activeItems, idx);
+          });
+        });
+
+        // Memories (2 pull-quote entries)
+        const { items: memories } = await window.fetchCollection('/api/memories/approved', 'memories');
+        const mEl = document.getElementById('memoriesPreview');
+        if (!memories.length) {
+          mEl.innerHTML = `<p class="text-[#5E5951] col-span-full">${esc(window.t('memoriesEmpty'))}</p>`;
+        } else {
+          mEl.innerHTML = memories.slice(0, 2).map((m) => `
+            <blockquote class="memory-quote">
+              <span class="quote-mark" aria-hidden="true">״</span>
+              <p class="text-[#2F2C28] text-lg leading-[1.85] line-clamp-5 whitespace-pre-line mb-5">${esc(m.message)}</p>
+              <footer class="text-sm font-semibold text-[#563263]">— ${esc(m.name)}</footer>
+            </blockquote>
+          `).join('');
+        }
+      }
+
+      loadPreviews();
+      window.addEventListener('langchange', loadPreviews);
+
+      // Memory form submission
+      document.getElementById('memoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('memorySubmitBtn');
+        const status = document.getElementById('memoryStatus');
+        const name = document.getElementById('senderName').value.trim();
+        const message = document.getElementById('memoryMessage').value.trim();
+
+        btn.disabled = true;
+        btn.textContent = window.t('formSending');
+        status.className = 'text-center text-sm text-[#5E5951]';
+        status.textContent = window.t('formSending');
+
+        try {
+          const res = await fetch(`${window.API_BASE}/api/memories`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, message }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          e.target.reset();
+          status.className = 'text-center text-sm font-medium text-[#2A5C45]';
+          status.textContent = window.t('formSuccess');
+        } catch (err) {
+          status.className = 'text-center text-sm font-medium text-[#8C2D2D]';
+          status.textContent = window.t('formError');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.t('formSubmit');
         }
       });
-    }
-  });
-</script>
-
-
-
-
+    });
+  </script>
 </body>
 </html>
-

@@ -2,305 +2,96 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>סרטונים - אפרים יכמן</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon">
-  <meta name="description" content="סרטונים לזכרו של אפרים יכמן, לוחם גבעתי ז״ל.">
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+  <title>סרטונים - אפרים יכמן</title>
+  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      font-family: 'Assistant', sans-serif;
-      background-image: url('https://www.transparenttextures.com/patterns/white-wall.png');
-      background-repeat: repeat;
-    }
-  
-    .tab-btn {
-      transition: background-color 0.2s ease;
-    }
-  
-    .tab-btn:not(.bg-blue-900):hover {
-      background-color: #e5e7eb !important; /* Tailwind's bg-gray-200 */
-    }
-  
-    .tab-btn.bg-blue-900 {
-      color: white !important;
-      font-weight: bold;
-    }
-  
-    .tab-btn.bg-blue-900:hover {
-      background-color: #1e3a8a !important; /* Tailwind's bg-blue-900 */
-    }
-  </style>  
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="text-gray-800">
+<body>
+  <div id="site-header"></div>
 
-  <!-- Header -->
-  <header class="bg-blue-900 text-white py-6 shadow sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold">סרטונים</h1>
-      <a href="index.html#videos" class="underline text-sm">חזרה לדף הראשי</a>
+  <main class="max-w-6xl mx-auto px-6 py-20 md:py-24 space-y-12">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+      <p class="eyebrow" data-i18n="videosEyebrow"></p>
+      <h1 class="font-serif-display text-4xl md:text-6xl font-bold text-[#1E1C1A]" data-i18n="videosHeading"></h1>
+      <span class="hairline-short mx-auto"></span>
+      <p class="text-lg text-[#5E5951] leading-relaxed balanced pt-2" data-i18n="videosIntro"></p>
     </div>
-  </header>
-  
 
-  <!-- Layout -->
-  <main class="py-12 px-6 max-w-6xl mx-auto space-y-12">
+    <div class="flex justify-center gap-10 border-b border-[#DFD8CD]">
+      <button class="tab-underline active text-base pb-3" data-tab="ephraim" data-i18n="tabEphraim"></button>
+      <button class="tab-underline text-base pb-3" data-tab="songs" data-i18n="tabSongs"></button>
+      <button class="tab-underline text-base pb-3" data-tab="hespedim" data-i18n="tabHespedim"></button>
+    </div>
 
-    <!-- Top Title -->
-    <div class="text-center">
-      <h1 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">סרטונים לזכר אפרים</h1>
-      <p class="bg-blue-100 text-blue-900 text-lg rounded-xl px-6 py-4 max-w-2xl mx-auto leading-relaxed shadow-sm">
-        קטעים מצולמים, שירים והספדים – כל אלה נאספו כאן כדי לזכור, להוקיר ולשתף את הרגעים והדברים שנשארו איתנו מאפרים יכמן ז״ל.
-      </p>
+    <div id="videoGrid" class="flex flex-wrap justify-center gap-10 min-h-[300px]">
+      <div class="skeleton w-full md:w-[calc(50%-1.25rem)] aspect-video"></div>
+      <div class="skeleton w-full md:w-[calc(50%-1.25rem)] aspect-video"></div>
     </div>
-  
-    <!-- Tabs -->
-    <div class="flex justify-center flex-wrap gap-4 mt-8">
-      <button class="tab-btn bg-gray-100 text-gray-800 px-5 py-2 rounded-lg text-lg" data-tab="ephraim">
-        🎥 אפרים
-      </button>
-      <button class="tab-btn bg-gray-100 text-gray-800 px-5 py-2 rounded-lg text-lg" data-tab="songs">
-        🎵 שירים
-      </button>
-      <button class="tab-btn bg-gray-100 text-gray-800 px-5 py-2 rounded-lg text-lg" data-tab="hespedim">
-        🕯️ הספדים
-      </button>      
-    </div>
-  
-    <!-- Content Area -->
-    <div class="relative min-h-[500px]">
-  
-      <!-- Section: סרטונים של אפרים -->
-      <div id="ephraim" class="video-section block opacity-100 transition-opacity duration-300">
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8" id="ephraimVideos"></div>
-      </div>
-  
-      <!-- Section: שירים -->
-      <div id="songs" class="video-section hidden opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8" id="songsVideos"></div>
-      </div>
-  
-      <!-- Section: הספדים -->
-      <div id="hespedim" class="video-section hidden opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8" id="hespedimVideos"></div>
-      </div>
-  
-    </div>
-  </main>  
-  
-  <!-- Tab Switching -->
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
   <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const sections = document.querySelectorAll('.video-section');
-  
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => {
-          b.classList.remove('bg-blue-900', 'text-white', 'font-bold');
-          b.classList.add('bg-gray-100', 'text-gray-800');
-        });
-  
-        btn.classList.remove('bg-gray-100', 'text-gray-800');
-        btn.classList.add('bg-blue-900', 'text-white', 'font-bold');
-  
-        sections.forEach(s => s.classList.add('hidden', 'opacity-0', 'pointer-events-none'));
-        const show = document.getElementById(btn.dataset.tab);
-        show.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        show.classList.add('opacity-100');
-      });
-    });
-  
-    // 🔥 Force first tab to activate on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      buttons[0].click();
-    });
-  </script>
-  
-  
+    let allVideos = [];
+    let activeTab = 'ephraim';
 
-<!-- ✅ Load Videos by Section from PostgreSQL -->
-<script>
-  async function loadVideos() {
-    try {
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/videos');
-      const data = await res.json();
+    function renderActiveVideos() {
+      const grid = document.getElementById('videoGrid');
+      const esc = window.escapeHtml;
+      const filtered = allVideos.filter((v) => v.section === activeTab);
 
-      const ephraim = document.getElementById('ephraimVideos');
-      const songs = document.getElementById('songsVideos');
-      const hespedim = document.getElementById('hespedimVideos');
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="text-[#5E5951] text-center w-full py-12">${esc(window.t('videosEmpty'))}</p>`;
+        return;
+      }
 
-      ephraim.innerHTML = '';
-      songs.innerHTML = '';
-      hespedim.innerHTML = '';
-
-      data.forEach(video => {
-        const div = document.createElement('div');
-        div.className = 'w-full h-64 rounded-xl overflow-hidden shadow bg-black';
-        div.innerHTML = `
-          <iframe class="w-full h-full"
-                  src="https://www.youtube.com/embed/${video.youtubeid}"
-                  title="${video.title}"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
+      grid.innerHTML = filtered.map((v) => {
+        const cleanTitle = esc(v.title || 'Ephraim Jackman');
+        const cleanId = encodeURIComponent(v.youtubeid || '');
+        return `
+          <figure class="w-full md:w-[calc(50%-1.25rem)] space-y-3">
+            <div class="aspect-video bg-black overflow-hidden border border-[#DFD8CD]">
+              <iframe class="w-full h-full"
+                      src="https://www.youtube.com/embed/${cleanId}"
+                      title="${cleanTitle}"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen></iframe>
+            </div>
+            <figcaption class="font-serif-display text-lg text-[#1E1C1A] text-center">${cleanTitle}</figcaption>
+          </figure>
         `;
+      }).join('');
+    }
 
-        if (video.section === 'ephraim') {
-          ephraim.appendChild(div);
-        } else if (video.section === 'songs') {
-          songs.appendChild(div);
-        } else if (video.section === 'hespedim') {
-          hespedim.appendChild(div);
-        }
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-underline').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      renderActiveVideos();
+    }
 
-      // After loading, activate correct section + button
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.querySelectorAll('.tab-underline').forEach((btn) => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'ephraim' || hash === 'songs' || hash === 'hespedim') {
-        document.querySelectorAll('.video-section').forEach(el => {
-          el.classList.add('hidden', 'opacity-0', 'pointer-events-none');
-        });
-        document.getElementById(hash).classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-
-        // Update button highlight
-        document.querySelectorAll('#sectionTabs button').forEach(btn => {
-          btn.classList.remove('bg-blue-800', 'text-white');
-          btn.classList.add('bg-white');
-        });
-        const activeBtn = document.querySelector(`#sectionTabs button[data-section="${hash}"]`);
-        if (activeBtn) {
-          activeBtn.classList.remove('bg-white');
-          activeBtn.classList.add('bg-blue-800', 'text-white');
-        }
+      if (['ephraim', 'songs', 'hespedim'].includes(hash)) activeTab = hash;
+      try {
+        allVideos = await window.fetchWithTimeout(`${window.API_BASE}/api/videos`, {}, 6000);
+      } catch (err) {
+        allVideos = [];
       }
-
-    } catch (err) {
-      console.error('❌ Error loading videos:', err);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', loadVideos);
-</script>
-
-
-<script>
-  function showVideoSection(sectionId) {
-    const sections = ['ephraim', 'songs', 'hespedim'];
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (id === sectionId) {
-        el.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        el.classList.add('block', 'opacity-100');
-      } else {
-        el.classList.add('hidden', 'opacity-0', 'pointer-events-none');
-        el.classList.remove('block', 'opacity-100');
-      }
+      setTab(activeTab);
     });
-  }
-
-  async function scrollToVideoSectionAfterLoad() {
-    const hash = window.location.hash.slice(1);
-    if (!hash) return;
-
-    const containerId = hash + 'Videos';
-
-    // 1. Reveal the section
-    showVideoSection(hash);
-
-    // 2. Wait for visibility change to render
-    setTimeout(() => {
-      const el = document.getElementById(containerId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        console.warn('❌ No element found for', containerId);
-      }
-    }, 200); // 200ms delay for visibility change to take effect
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    loadVideos().then(() => {
-      scrollToVideoSectionAfterLoad();
-    });
-  });
-</script>
-
-
-<!-- Hidden container for Google Translate -->
-<div id="google_translate_element" style="display: none;"></div>
-
-<script>
-  let isTranslationInitialized = false;
-
-  function applyTranslation(lang) {
-    const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-    }
-  }
-
-  function updateButtonLabel(lang) {
-    const btn = document.getElementById('custom-translate-btn');
-    if (!btn) return;
-    btn.textContent = lang === 'he' ? 'EN' : 'HE';
-  }
-
-  function initGoogleTranslate() {
-    if (isTranslationInitialized) return;
-
-    const script = document.createElement('script');
-    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    document.head.appendChild(script);
-
-    window.googleTranslateElementInit = function () {
-      isTranslationInitialized = true;
-
-      new google.translate.TranslateElement({
-        pageLanguage: 'he',
-        includedLanguages: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
-
-      const tryApply = setInterval(() => {
-        const combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-          const savedLang = localStorage.getItem('language') || 'he';
-          if (savedLang === 'en') {
-            applyTranslation('en');
-          }
-          updateButtonLabel(savedLang);
-          clearInterval(tryApply);
-        }
-      }, 300);
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initGoogleTranslate();
-
-    const btn = document.getElementById('custom-translate-btn');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const currentLang = localStorage.getItem('language') || 'he';
-        const newLang = currentLang === 'he' ? 'en' : 'he';
-        localStorage.setItem('language', newLang);
-
-        if (newLang === 'en') {
-          applyTranslation('en');
-          updateButtonLabel('en');
-        } else {
-          // Reload the page to remove Google Translate frame
-          updateButtonLabel('he');
-          location.reload();
-        }
-      });
-    }
-  });
-</script>
-
-
-
+    window.addEventListener('langchange', renderActiveVideos);
+  </script>
 </body>
 </html>

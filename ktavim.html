@@ -1,169 +1,62 @@
-
 <!DOCTYPE html>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>כתבי אפרים</title>
-  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon">
-  <meta name="description" content="כתבים אישיים ומרגשים מאפרים יכמן, לוחם גבעתי ז״ל.">
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            givati: '#5C1A7A'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      font-family: 'Assistant', sans-serif;
-      background-image: url('https://www.transparenttextures.com/patterns/white-wall.png');
-    }
-    .ktav-card {
-      background-color: #fdfdfd;
-      border-right: 5px solid #1e40af;
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="text-gray-800">
+<body>
+  <div id="site-header"></div>
 
-  <header class="bg-blue-900 text-white py-6 shadow sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold">כתבי אפרים</h1>
-      <a href="index.html#ktavim" class="underline text-sm">חזרה לדף הראשי</a>
+  <main class="max-w-3xl mx-auto px-6 py-20 md:py-24">
+    <div class="text-center space-y-4 mb-16">
+      <p class="eyebrow" data-i18n="ktavimEyebrow"></p>
+      <h1 class="font-serif-display text-4xl md:text-6xl font-bold text-[#1E1C1A]" data-i18n="ktavimHeading"></h1>
+      <span class="hairline-short mx-auto"></span>
+      <p class="text-lg text-[#5E5951] leading-relaxed balanced max-w-xl mx-auto pt-2" data-i18n="ktavimIntro"></p>
     </div>
-  </header>
 
-  <section class="py-14 px-6">
-    <div class="max-w-4xl mx-auto text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">כתבים אישיים של אפרים</h2>
-      <p class="text-lg text-gray-700 leading-relaxed max-w-xl mx-auto">
-        דף זה מוקדש למילותיו של אפרים – מחשבותיו, כתביו, והשקפת עולמו שנשארו איתנו לעד.
-      </p>
+    <div id="ktavimFullContainer">
+      <div class="skeleton h-48 mb-8"></div>
+      <div class="skeleton h-48"></div>
     </div>
-    <div id="ktavimFullContainer" class="space-y-10 max-w-3xl mx-auto"></div>
-  </section>
+  </main>
 
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
   <script>
-    async function loadAllKtavim() {
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/ktavim');
-      const ktavim = await res.json();
+    async function renderKtavim() {
       const container = document.getElementById('ktavimFullContainer');
-      container.innerHTML = '';
-  
-      if (!ktavim.length) {
-        container.innerHTML = '<p class="text-center text-gray-600">אין עדיין כתבים להצגה.</p>';
+      const esc = window.escapeHtml;
+      const { items } = await window.fetchCollection('/api/ktavim', 'ktavim');
+
+      if (!items.length) {
+        container.innerHTML = `<p class="text-center text-[#5E5951]">${esc(window.t('ktavimEmpty'))}</p>`;
         return;
       }
-  
-      ktavim.reverse().forEach(k => {
-        const div = document.createElement('div');
-        div.className = 'ktav-card p-6 rounded-xl shadow';
-        div.id = k.title; // ✅ Hebrew ID is valid and needed for anchor
-        div.innerHTML = `
-          <h3 class="text-xl font-bold text-gray-800 mb-3">${k.title}</h3>
-          <p class="text-lg text-gray-700 leading-relaxed whitespace-pre-line">${k.content}</p>
-        `;
-        container.appendChild(div);
-      });
-  
-      // ✅ Wait until DOM is fully painted before scrolling
-      setTimeout(() => {
-         const anchor = decodeURIComponent(window.location.hash.slice(1));
-         const target = document.getElementById(anchor);
-         if (target) {
-            const y = target.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-      }, 300); // slight delay guarantees smooth scroll after render
+
+      container.innerHTML = items.map((k) => `
+        <article id="${esc(k.title)}" class="ktav-entry scroll-mt-24">
+          <h2 class="font-serif-display text-3xl md:text-4xl font-bold text-[#1E1C1A] mb-5">${esc(k.title)}</h2>
+          <p class="text-[1.12rem] text-[#2F2C28] leading-[1.95] whitespace-pre-line">${esc(k.content)}</p>
+        </article>
+      `).join('');
+
+      const anchor = decodeURIComponent(window.location.hash.slice(1));
+      if (anchor) {
+        const target = document.getElementById(anchor);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+      }
     }
-  
-    loadAllKtavim();
+    document.addEventListener('DOMContentLoaded', renderKtavim);
+    window.addEventListener('langchange', renderKtavim);
   </script>
-
-
-<!-- Hidden container for Google Translate -->
-<div id="google_translate_element" style="display: none;"></div>
-
-<script>
-  let isTranslationInitialized = false;
-
-  function applyTranslation(lang) {
-    const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-    }
-  }
-
-  function updateButtonLabel(lang) {
-    const btn = document.getElementById('custom-translate-btn');
-    if (!btn) return;
-    btn.textContent = lang === 'he' ? 'EN' : 'HE';
-  }
-
-  function initGoogleTranslate() {
-    if (isTranslationInitialized) return;
-
-    const script = document.createElement('script');
-    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    document.head.appendChild(script);
-
-    window.googleTranslateElementInit = function () {
-      isTranslationInitialized = true;
-
-      new google.translate.TranslateElement({
-        pageLanguage: 'he',
-        includedLanguages: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
-
-      const tryApply = setInterval(() => {
-        const combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-          const savedLang = localStorage.getItem('language') || 'he';
-          if (savedLang === 'en') {
-            applyTranslation('en');
-          }
-          updateButtonLabel(savedLang);
-          clearInterval(tryApply);
-        }
-      }, 300);
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initGoogleTranslate();
-
-    const btn = document.getElementById('custom-translate-btn');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const currentLang = localStorage.getItem('language') || 'he';
-        const newLang = currentLang === 'he' ? 'en' : 'he';
-        localStorage.setItem('language', newLang);
-
-        if (newLang === 'en') {
-          applyTranslation('en');
-          updateButtonLabel('en');
-        } else {
-          // Reload the page to remove Google Translate frame
-          updateButtonLabel('he');
-          location.reload();
-        }
-      });
-    }
-  });
-</script>
-
-
-  
-
 </body>
 </html>

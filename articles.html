@@ -1,164 +1,69 @@
 <!DOCTYPE html>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>כתבות על אפרים</title>
-  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon">
-  <meta name="description" content="כתבות שהתפרסמו על אפרים יכמן ז״ל.">
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            givati: '#5C1A7A'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      font-family: 'Assistant', sans-serif;
-      background-image: url('https://www.transparenttextures.com/patterns/white-wall.png');
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="text-gray-800">
+<body>
+  <div id="site-header"></div>
 
-  <!-- Header -->
-  <header class="bg-blue-900 text-white py-6 shadow sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold">כתבות על אפרים</h1>
-      <a href="index.html" class="underline text-sm">חזרה לדף הראשי</a>
+  <main class="max-w-4xl mx-auto px-6 py-20 md:py-24">
+    <div class="text-center space-y-4 mb-16">
+      <p class="eyebrow" data-i18n="articlesEyebrow"></p>
+      <h1 class="font-serif-display text-4xl md:text-6xl font-bold text-[#1E1C1A]" data-i18n="articlesHeading"></h1>
+      <span class="hairline-short mx-auto"></span>
+      <p class="text-lg text-[#5E5951] leading-relaxed balanced max-w-xl mx-auto pt-2" data-i18n="articlesIntro"></p>
     </div>
-  </header>
 
- <!-- Articles Section -->
-<section class="py-14 px-6">
-    <div class="max-w-4xl mx-auto text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">כתבות שנכתבו על אפרים</h2>
-      <p class="text-lg text-gray-700 leading-relaxed max-w-xl mx-auto">
-        אוסף כתבות מתוך עיתונים ואתרים שכתבו על פועלו של אפרים יכמן ז"ל.
-      </p>
+    <div id="articlesContainer" class="divide-y divide-[#DFD8CD] border-t border-b border-[#DFD8CD]">
+      <div class="skeleton h-24 my-4"></div>
+      <div class="skeleton h-24 my-4"></div>
     </div>
-  
-    <div id="articlesContainer" class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto"></div>
-  </section>
-  
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
   <script>
-    async function loadArticles() {
-      const res = await fetch('https://efraimemorial-production.up.railway.app/api/articles');
-      const articles = await res.json();
+    let cachedArticles = [];
+    function drawArticles() {
       const container = document.getElementById('articlesContainer');
-      container.innerHTML = '';
-  
-      if (!articles.length) {
-        container.innerHTML = '<p class="text-center text-gray-600 col-span-full">אין עדיין כתבות להצגה.</p>';
+      const esc = window.escapeHtml;
+      if (!cachedArticles.length) {
+        container.innerHTML = `<p class="text-center text-[#5E5951] py-10">${esc(window.t('articlesEmpty'))}</p>`;
         return;
       }
-  
-      articles.reverse().forEach(article => {
-        const card = document.createElement('div');
-        card.className = 'bg-white p-6 rounded-xl shadow hover:shadow-lg transition';
-  
-        card.innerHTML = `
-             <h3 class="text-xl font-bold text-blue-900 mb-2">${article.title}</h3>
-             ${article.description ? `<p class="text-gray-700 mb-4">${article.description}</p>` : ''}
-            <div class="text-center">
-             <a href="${article.url}" target="_blank" class="inline-block text-white bg-blue-900 hover:bg-blue-800 py-2 px-8 rounded transition">
-                  לקריאת הכתבה
-                </a>
+      container.innerHTML = cachedArticles.map((article) => {
+        const href = esc(window.ensureHttps(article.url));
+        return `
+          <a href="${href}" target="_blank" rel="noopener noreferrer"
+             class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:opacity-80 transition">
+            <div class="space-y-1.5">
+              <h2 class="font-serif-display text-2xl font-bold text-[#1E1C1A] group-hover:text-[#563263] transition">${esc(article.title)}</h2>
+              ${article.description ? `<p class="text-[#5E5951] text-sm">${esc(article.description)}</p>` : ''}
             </div>
+            <span class="text-xs tracking-wider uppercase font-semibold text-[#B08E5B] shrink-0">${esc(window.t('articlesRead'))} ↗</span>
+          </a>
         `;
-
-
-  
-        container.appendChild(card);
-      });
+      }).join('');
     }
-  
-    loadArticles();
-  </script>  
 
-<!-- Hidden container for Google Translate -->
-<div id="google_translate_element" style="display: none;"></div>
-
-<script>
-  let isTranslationInitialized = false;
-
-  function applyTranslation(lang) {
-    const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-    }
-  }
-
-  function updateButtonLabel(lang) {
-    const btn = document.getElementById('custom-translate-btn');
-    if (!btn) return;
-    btn.textContent = lang === 'he' ? 'EN' : 'HE';
-  }
-
-  function initGoogleTranslate() {
-    if (isTranslationInitialized) return;
-
-    const script = document.createElement('script');
-    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    document.head.appendChild(script);
-
-    window.googleTranslateElementInit = function () {
-      isTranslationInitialized = true;
-
-      new google.translate.TranslateElement({
-        pageLanguage: 'he',
-        includedLanguages: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
-
-      const tryApply = setInterval(() => {
-        const combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-          const savedLang = localStorage.getItem('language') || 'he';
-          if (savedLang === 'en') {
-            applyTranslation('en');
-          }
-          updateButtonLabel(savedLang);
-          clearInterval(tryApply);
-        }
-      }, 300);
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initGoogleTranslate();
-
-    const btn = document.getElementById('custom-translate-btn');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const currentLang = localStorage.getItem('language') || 'he';
-        const newLang = currentLang === 'he' ? 'en' : 'he';
-        localStorage.setItem('language', newLang);
-
-        if (newLang === 'en') {
-          applyTranslation('en');
-          updateButtonLabel('en');
-        } else {
-          // Reload the page to remove Google Translate frame
-          updateButtonLabel('he');
-          location.reload();
-        }
-      });
-    }
-  });
-</script>
-
-
-
-
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        cachedArticles = await window.fetchWithTimeout(`${window.API_BASE}/api/articles`, {}, 6000);
+      } catch (err) {
+        cachedArticles = [];
+      }
+      drawArticles();
+    });
+    window.addEventListener('langchange', drawArticles);
+  </script>
 </body>
 </html>
