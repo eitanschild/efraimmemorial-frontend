@@ -3,275 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ספר הזיכרון – אפרים יכמן ז״ל</title>
-  <meta name="description" content="ספר הזיכרון לסמ״ר אפרים יכמן ז״ל — כתבים, מכתבים, תמונות וסרטונים." />
-  <meta property="og:title" content="ספר הזיכרון – אפרים יכמן ז״ל" />
-  <meta property="og:description" content="״היופי האמיתי הוא האמת״" />
+  <title>אתר זיכרון לאפרים יכמן ז״ל</title>
+  <meta name="description" content="אתר זיכרון לסמ״ר אפרים יכמן ז״ל, לוחם גבעתי שנפל בקרב בעזה." />
+  <meta property="og:title" content="אתר זיכרון לאפרים יכמן ז״ל" />
+  <meta property="og:description" content="״היופי האמיתי הוא האמת״ — כתבים, תמונות, זיכרונות וסרטונים לזכרו." />
   <meta property="og:image" content="https://www.ephraimjackman.com/images/ephraim.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.ico?v=1" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
 :root {
-  --paper: #F9F6F0;
-  --paper-deep: #F1ECE3;
-  --ink: #1A1816;
-  --ink-body: #2C2925;
-  --muted: #635D54;
-  --subtle: #8C8479;
-  --rule: #DDD5C7;
-  --rule-strong: #C2B6A2;
-  --gold: #A8844E;
-  --plum: #563263;
-  --navy: #1C2B3A;
-  --cinema: #15181C;
+  --bg-paper: #FAF8F5;
+  --bg-stone: #F2EEE7;
+  --bg-ink: #16191E;
+  --ink: #1E1C1A;
+  --ink-muted: #5E5951;
+  --ink-subtle: #878076;
+  --rule: #DFD8CD;
+  --accent-navy: #1E2D3D;
+  --accent-givati: #563263;
+  --accent-sand: #B08E5B;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--paper); }
+html { scroll-behavior: smooth; background-color: var(--bg-paper); }
 body {
   margin: 0;
   font-family: 'Heebo', 'Assistant', sans-serif;
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(168,132,78,0.035) 1px, transparent 0);
-  background-size: 26px 26px;
+  background-color: var(--bg-paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-.font-serif-book { font-family: 'Frank Ruhl Libre', 'Cormorant Garamond', Georgia, serif; }
-html[lang="en"] .font-serif-book { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif; }
-
-/* Scroll progress hairline */
-#bookProgress {
-  position: fixed; top: 0; inset-inline-start: 0; height: 2px;
-  background: var(--gold); z-index: 90; width: 0%; transition: width 0.08s linear;
-}
-
-/* Folio top bar */
-.folio-nav {
-  background: rgba(249, 246, 240, 0.92);
+.font-serif-display { font-family: 'Frank Ruhl Libre', 'Cormorant Garamond', Georgia, serif; }
+html[lang="en"] .font-serif-display { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif; }
+.paper-section { background-color: var(--bg-paper); }
+.stone-section { background-color: var(--bg-stone); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cinema-section { background-color: var(--bg-ink); color: #F4F1EC; }
+.eyebrow { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--accent-sand); font-weight: 600; }
+html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.76rem; }
+.hairline-short { width: 48px; height: 1px; background-color: var(--accent-sand); display: block; }
+.balanced { text-wrap: balance; }
+.site-nav {
+  background-color: rgba(250, 248, 245, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
-.folio-link {
-  position: relative; font-size: 0.86rem; color: var(--muted);
-  transition: color 0.2s; padding: 0.2rem 0; white-space: nowrap; text-decoration: none;
-}
-.folio-link:hover, .folio-link.active { color: var(--ink); }
-.folio-link.active::after {
-  content: ''; position: absolute; bottom: -3px; inset-inline: 0; height: 1.5px; background: var(--gold);
-}
-
-/* Book ribbon */
-.book-ribbon { width: 10px; height: 34px; background: var(--plum); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); display: inline-block; }
-
-/* Eyebrow & rules */
-.chapter-label { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; }
-html[lang="en"] .chapter-label { text-transform: uppercase; letter-spacing: 0.16em; }
-.double-rule { border: 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); height: 5px; }
-.balanced { text-wrap: balance; }
-
-/* Buttons */
-.btn-book {
+.nav-link { position: relative; color: var(--ink-muted); transition: color 0.2s ease; padding: 0.25rem 0; }
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.nav-link.active::after { content: ''; position: absolute; bottom: -2px; inset-inline: 0; height: 1.5px; background-color: var(--accent-sand); }
+.btn-editorial {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.78rem 1.75rem; font-size: 0.92rem; font-weight: 500;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
   border: 1px solid var(--ink); color: var(--ink); background: transparent;
-  transition: all 0.22s ease; cursor: pointer; text-decoration: none;
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
 }
-.btn-book:hover { background: var(--ink); color: var(--paper); }
-.btn-book-solid {
+.btn-editorial:hover { background: var(--ink); color: var(--bg-paper); }
+.btn-editorial-dark {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.78rem 1.75rem; font-size: 0.92rem; font-weight: 500;
-  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
-  transition: all 0.22s ease; cursor: pointer; text-decoration: none;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--bg-paper);
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
 }
-.btn-book-solid:hover { background: var(--navy); border-color: var(--navy); }
-.btn-book-light {
+.btn-editorial-dark:hover { background: var(--accent-navy); border-color: var(--accent-navy); }
+.btn-editorial-light {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.78rem 1.75rem; font-size: 0.92rem; font-weight: 500;
-  border: 1px solid rgba(249,246,240,0.42); color: #F9F6F0; background: transparent;
-  transition: all 0.22s ease; cursor: pointer; text-decoration: none;
+  padding: 0.78rem 1.7rem; font-size: 0.92rem; font-weight: 500;
+  border: 1px solid rgba(244, 241, 236, 0.45); color: #F4F1EC; background: transparent;
+  transition: all 0.25s ease; cursor: pointer; text-decoration: none;
 }
-.btn-book-light:hover { background: #F9F6F0; color: var(--cinema); }
-
-/* Photographic tipped-in plate on the cover */
-.cover-plate {
-  background: #FFFFFF; padding: 12px 12px 26px 12px;
-  border: 1px solid var(--rule);
-  box-shadow: 0 24px 60px rgba(26,24,22,0.12), 0 4px 12px rgba(26,24,22,0.05);
-}
-.cover-plate img { width: 100%; display: block; object-fit: cover; filter: contrast(1.03) saturate(0.95); }
-
-/* Table of contents row */
-.toc-row {
-  display: flex; align-items: baseline; gap: 1rem; padding: 1.35rem 0.5rem;
-  border-bottom: 1px solid var(--rule); cursor: pointer;
-  transition: background 0.2s, padding-inline-start 0.2s;
-  text-decoration: none; color: inherit;
-}
-.toc-row:hover { background: rgba(168,132,78,0.055); padding-inline-start: 1rem; }
-.toc-dots { flex: 1; border-bottom: 1px dotted #C6BAA6; transform: translateY(-4px); min-width: 24px; }
-
-/* Gallery plates */
-.plate-card { background: #FFFFFF; padding: 10px 10px 14px 10px; border: 1px solid var(--rule); cursor: zoom-in; transition: transform 0.35s ease, box-shadow 0.35s ease; }
-.plate-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(26,24,22,0.09); }
-.plate-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-
-/* Archival inputs */
+.btn-editorial-light:hover { background: #F4F1EC; color: var(--bg-ink); border-color: #F4F1EC; }
 .archival-input {
-  width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule-strong);
-  padding: 0.85rem 0.2rem; font-size: 1rem; color: var(--ink); font-family: inherit;
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid #C8BFB2;
+  padding: 0.85rem 0.2rem; font-size: 1rem; color: var(--ink); transition: border-color 0.2s ease;
 }
-.archival-input::placeholder { color: #9A9184; }
-.archival-input:focus { outline: none; border-bottom-color: var(--plum); }
-
-/* Reading Room Modal themes */
-.reader-paper { background: #FAF7F2; color: #1E1C1A; }
-.reader-sepia { background: #EFE6D5; color: #2D241B; }
-.reader-night { background: #181A1F; color: #EAE4D9; }
-.reader-night .reader-muted { color: #9D968A; }
-.reader-night .reader-border { border-color: rgba(255,255,255,0.14); }
-.reader-muted { color: var(--muted); }
-.reader-border { border-color: var(--rule); }
-
-/* Candle flame */
-.candle-flame {
-  width: 7px; height: 11px; display: inline-block;
-  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #FFF7D6 0%, #F5B841 55%, rgba(245,130,32,0.4) 100%);
-  box-shadow: 0 0 10px rgba(245,184,65,0.85);
-  animation: flicker 2.8s ease-in-out infinite alternate;
+.archival-input::placeholder { color: #9A9287; }
+.archival-input:focus { outline: none; border-bottom-color: var(--accent-navy); }
+.hero-portrait {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(250, 248, 245, 0.7);
+  padding: 6px; background: rgba(250, 248, 245, 0.08);
+  transition: transform 0.5s ease;
 }
-@keyframes flicker { 0% { transform: scale(1) rotate(-1deg); opacity: 0.9; } 50% { transform: scale(1.06, 0.95) rotate(1deg); opacity: 1; } 100% { transform: scale(0.98, 1.03) rotate(-0.5deg); opacity: 0.92; } }
-
-/* Fade reveal */
-.fade-up { animation: fadeUp 0.75s cubic-bezier(0.22,1,0.36,1) both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-.skeleton { background: linear-gradient(90deg, #E8E1D6 25%, #F3EEE6 50%, #E8E1D6 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+.hero-portrait:hover { transform: scale(1.02); }
+.ktav-entry { border-top: 1px solid var(--rule); padding-top: 2rem; padding-bottom: 2rem; transition: border-color 0.25s ease; }
+.ktav-entry:hover { border-top-color: var(--accent-sand); }
+.gallery-tile { position: relative; overflow: hidden; background: #E7E1D7; cursor: zoom-in; }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); display: block; }
+.gallery-tile:hover img { transform: scale(1.04); }
+.memory-quote { position: relative; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.quote-mark { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif; font-size: 3.5rem; line-height: 0.7; color: var(--accent-sand); opacity: 0.7; display: block; margin-bottom: 0.5rem; }
+.tab-underline { position: relative; padding: 0.6rem 0.2rem; color: var(--ink-muted); font-weight: 500; transition: color 0.2s ease; cursor: pointer; background: none; border: 0; }
+.tab-underline:hover, .tab-underline.active { color: var(--ink); }
+.tab-underline.active::after { content: ''; position: absolute; bottom: 0; inset-inline: 0; height: 2px; background-color: var(--accent-givati); }
+.skeleton { background: linear-gradient(90deg, #EAE4DA 25%, #F5F1EB 50%, #EAE4DA 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-@media print {
-  body * { visibility: hidden !important; }
-  #readingRoomContent, #readingRoomContent * { visibility: visible !important; }
-  #readingRoomContent { position: fixed; inset: 0; padding: 2rem; background: #fff !important; color: #000 !important; }
+.fade-in { animation: fadeUp 0.7s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.lightbox-backdrop { background: rgba(12, 13, 16, 0.94); backdrop-filter: blur(8px); }
+.candle-flame {
+  width: 8px; height: 12px; display: inline-block;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #FFF7D6 0%, #F5B841 55%, rgba(245, 130, 32, 0.4) 100%);
+  box-shadow: 0 0 12px rgba(245, 184, 65, 0.85);
+  animation: flicker 2.6s ease-in-out infinite alternate;
 }
+@keyframes flicker { 0% { transform: scale(1) rotate(-1deg); opacity: 0.92; } 50% { transform: scale(1.06, 0.96) rotate(1deg); opacity: 1; } 100% { transform: scale(0.97, 1.04) rotate(-0.5deg); opacity: 0.9; } }
 </style>
 </head>
 <body>
 
-  <div id="bookProgress"></div>
-  <header class="folio-nav sticky top-0 z-50">
+  <header class="site-nav sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <button id="mobileMenuBtn" type="button" class="md:hidden text-xl text-[#1A1816] p-1" aria-label="Menu">☰</button>
-        <a href="login.html" class="flex items-center gap-2.5 text-[#1A1816] hover:text-[#563263] transition min-w-0">
-          <span class="book-ribbon shrink-0 !h-7 !w-2.5" aria-hidden="true"></span>
-          <span class="font-serif-book text-lg md:text-xl font-bold truncate" data-i18n="siteTitle">ספר הזיכרון – אפרים יכמן</span>
-        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden text-xl text-[#1E1C1A] p-1" aria-label="Menu">☰</button>
+        <a href="login.html" class="font-serif-display text-lg md:text-xl font-bold text-[#1E1C1A] hover:text-[#563263] transition whitespace-nowrap truncate" data-i18n="siteTitle">לזכרו של אפרים יכמן</a>
       </div>
       <nav class="hidden md:flex items-center gap-7">
-        <a href="index.html" class="folio-link active font-semibold" data-i18n="navHome">השער</a>
-        <a href="ktavim.html" class="folio-link" data-i18n="navKtavim">כתבי אפרים</a>
-        <a href="memories.html" class="folio-link" data-i18n="navMemories">מכתבים וזכרונות</a>
-        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="folio-link" data-i18n="navGallery">גלריה</a>
-        <a href="videos.html" class="folio-link" data-i18n="navVideos">סרטונים</a>
-        <a href="articles.html" class="folio-link" data-i18n="navArticles">כתבות</a>
+        <a href="index.html" class="nav-link text-sm whitespace-nowrap active font-semibold" data-i18n="navHome">דף הבית</a>
+        <a href="ktavim.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navKtavim">כתבי אפרים</a>
+        <a href="memories.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navMemories">מכתבים וזכרונות</a>
+        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="nav-link text-sm whitespace-nowrap" data-i18n="navGallery">גלריה</a>
+        <a href="videos.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navVideos">סרטונים</a>
+        <a href="articles.html" class="nav-link text-sm whitespace-nowrap" data-i18n="navArticles">כתבות</a>
       </nav>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="openSearchBtn" type="button" class="p-2 text-[#1A1816] hover:text-[#563263] transition" aria-label="Search">
+        <button id="openSearchBtn" type="button" class="p-2 text-[#1E1C1A] hover:text-[#563263] transition" aria-label="Search">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </button>
-        <span class="h-4 w-px bg-[#DDD5C7]"></span>
-        <button id="langToggleBtn" type="button" class="px-2 py-1 text-xs font-semibold tracking-wider text-[#1A1816] hover:text-[#563263] transition">EN</button>
+        <span class="h-4 w-px bg-[#DFD8CD]"></span>
+        <button id="langToggleBtn" type="button" class="px-2.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#1E1C1A] hover:text-[#563263] transition">EN</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden md:hidden bg-[#F9F6F0] border-t border-[#DDD5C7] px-5 py-4 space-y-3">
-      <a href="index.html" class="block text-base text-[#1A1816]" data-i18n="navHome">השער</a>
-      <a href="ktavim.html" class="block text-base text-[#1A1816]" data-i18n="navKtavim">כתבי אפרים</a>
-      <a href="memories.html" class="block text-base text-[#1A1816]" data-i18n="navMemories">מכתבים וזכרונות</a>
-      <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="block text-base text-[#1A1816]" data-i18n="navGallery">גלריה</a>
-      <a href="videos.html" class="block text-base text-[#1A1816]" data-i18n="navVideos">סרטונים</a>
-      <a href="articles.html" class="block text-base text-[#1A1816]" data-i18n="navArticles">כתבות</a>
+    <nav id="mobileMenu" class="hidden md:hidden bg-[#FAF8F5] border-t border-[#DFD8CD] px-5 py-4 space-y-3">
+      <a href="index.html" class="block text-base text-[#1E1C1A]" data-i18n="navHome">דף הבית</a>
+      <a href="ktavim.html" class="block text-base text-[#1E1C1A]" data-i18n="navKtavim">כתבי אפרים</a>
+      <a href="memories.html" class="block text-base text-[#1E1C1A]" data-i18n="navMemories">מכתבים וזכרונות</a>
+      <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="block text-base text-[#1E1C1A]" data-i18n="navGallery">גלריה</a>
+      <a href="videos.html" class="block text-base text-[#1E1C1A]" data-i18n="navVideos">סרטונים</a>
+      <a href="articles.html" class="block text-base text-[#1E1C1A]" data-i18n="navArticles">כתבות</a>
     </nav>
   </header>
-  <!-- BOOK COVER SPREAD -->
-  <section class="max-w-6xl mx-auto px-6 py-16 md:py-24">
-    <div class="border border-[#C2B6A2] p-2 sm:p-3 bg-[#F4EFE6]">
-      <div class="border border-[#DDD5C7] bg-[#F9F6F0] px-6 py-12 md:px-14 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-        <!-- Typographic Title Leaf -->
-        <div class="md:col-span-7 text-center md:text-start space-y-6 fade-up">
-          <p class="chapter-label" data-i18n="coverEyebrow">ספר זיכרון ומכתבים · תשס״ב – תשפ״ד</p>
-          <p class="font-serif-book italic text-2xl md:text-3xl text-[#563263]" data-i18n="coverQuote">״היופי האמיתי הוא האמת״</p>
-          <h1 class="font-serif-book text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] text-[#1A1816]" data-i18n="coverName">אפרים יכמן</h1>
-          <hr class="double-rule w-32 mx-auto md:mx-0" />
-          <p class="text-sm font-semibold tracking-wider text-[#A8844E]" data-i18n="coverRole">סמ״ר · חטיבת גבעתי · אלון שבות</p>
-          <p class="text-base md:text-lg text-[#635D54] balanced max-w-lg mx-auto md:mx-0" data-i18n="coverFamily">בן ליאת ושמואל · אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה</p>
-          <p class="text-sm text-[#8C8479]" data-i18n="coverDate">נפל בקרב בעזה · ט״ו בטבת תשפ״ד (26.12.2023) · בן 21 בנופלו</p>
-          <div class="pt-3 flex flex-wrap justify-center md:justify-start gap-3">
-            <a href="#writings" class="btn-book-solid" data-i18n="coverCta">פתיחת הספר — לכתבי אפרים</a>
-            <a href="#share-memory" class="btn-book" data-i18n="formHeading">שלחו זיכרון או מכתב</a>
-          </div>
-        </div>
-
-        <!-- Tipped-In Photographic Plate (secret admin link preserved!) -->
-        <div class="md:col-span-5 max-w-sm mx-auto w-full fade-up">
-          <a href="login.html" class="cover-plate block" aria-label="Ephraim Jackman">
-            <img src="images/ephraim.jpg" alt="אפרים יכמן" class="aspect-[4/5]" />
-            <div class="pt-4 text-center space-y-1">
-              <div class="flex items-center justify-center gap-2">
-                <span class="candle-flame" aria-hidden="true"></span>
-                <span class="font-serif-book text-sm text-[#635D54]" data-i18n="coverPlateCaption">אפרים יכמן ז״ל · תשס״ב–תשפ״ד</span>
-              </div>
-            </div>
-          </a>
-        </div>
+  <section class="relative min-h-[88vh] flex items-center justify-center bg-cover bg-center text-[#FAF8F5] px-6 py-20"
+           style="background-color: #1A222B; background-image: linear-gradient(180deg, rgba(16,20,26,0.52) 0%, rgba(16,20,26,0.8) 100%), url('https://efraimemorial-production.up.railway.app/uploads/hero-bg.jpg'); background-position: center 22%;">
+    <div class="max-w-3xl mx-auto text-center space-y-6 fade-in">
+      <p class="text-xs md:text-sm tracking-[0.12em] uppercase text-[#DFC498] font-medium" data-i18n="heroEyebrow">סמ״ר · חטיבת גבעתי · תשס״ב – תשפ״ד</p>
+      <a href="login.html" class="inline-block my-2" aria-label="Ephraim Jackman">
+        <img src="images/ephraim.jpg" alt="אפרים יכמן" class="hero-portrait w-40 h-40 md:w-48 md:h-48 rounded-full object-cover mx-auto" />
+      </a>
+      <h1 class="font-serif-display text-5xl md:text-7xl font-bold tracking-tight leading-none" data-i18n="heroName">אפרים יכמן</h1>
+      <div class="flex items-center justify-center gap-4 py-1">
+        <span class="w-10 h-px bg-[#DFC498]/60"></span>
+        <span class="candle-flame" aria-hidden="true"></span>
+        <span class="w-10 h-px bg-[#DFC498]/60"></span>
+      </div>
+      <p class="font-serif-display italic text-2xl md:text-3xl text-[#F0EBE2] font-normal" data-i18n="heroQuote">״היופי האמיתי הוא האמת״</p>
+      <p class="text-base md:text-lg text-[#E0D9CE] balanced max-w-xl mx-auto font-light" data-i18n="heroFamily">בן ליאת ושמואל · אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה</p>
+      <p class="text-sm text-[#DFC498] font-medium pt-1" data-i18n="heroDate">נפל בקרב בעזה · ט״ו בטבת תשפ״ד (26.12.2023) · בן 21 בנופלו</p>
+      <div class="pt-6">
+        <a href="#about" aria-label="Scroll down" class="inline-flex flex-col items-center gap-1 text-[#FAF8F5]/70 hover:text-[#FAF8F5] transition">
+          <span class="w-px h-10 bg-current opacity-60"></span><span class="text-sm">↓</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- QUOTE OF THE MOMENT + SHAREABLE CARD -->
-  <section class="bg-[#F1ECE3] border-y border-[#DDD5C7] py-16 px-6">
-    <div class="max-w-3xl mx-auto text-center space-y-5">
-      <p class="chapter-label" data-i18n="quoteEyebrow">משפט מתוך כתביו</p>
-      <blockquote id="quoteDisplay" class="font-serif-book text-2xl sm:text-3xl md:text-4xl font-medium text-[#1A1816] leading-snug balanced transition-opacity duration-300">״היופי האמיתי הוא האמת״</blockquote>
-      <p id="quoteSource" class="text-sm text-[#635D54]">אפרים יכמן</p>
-      <div class="flex justify-center gap-3 pt-2 flex-wrap">
-        <button id="nextQuoteBtn" type="button" class="btn-book !py-2 !px-5 text-xs" data-i18n="quoteNext">משפט נוסף</button>
-        <button id="shareQuoteBtn" type="button" class="btn-book !py-2 !px-5 text-xs" data-i18n="quoteShare">שמירת כרטיס ציטוט</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER I: TABLE OF CONTENTS & READING ROOM -->
-  <section id="writings" class="max-w-4xl mx-auto px-6 py-24 md:py-28">
-    <div class="text-center space-y-3 mb-14">
-      <p class="chapter-label" data-i18n="tocEyebrow">פרק א׳ · בקולו שלו</p>
-      <h2 class="font-serif-book text-4xl md:text-5xl font-bold text-[#1A1816]" data-i18n="tocHeading">כתבי אפרים</h2>
-      <p class="text-[#635D54] max-w-lg mx-auto" data-i18n="tocIntro">בחרו קטע מתוכן העניינים כדי לפתוח אותו בחדר קריאה שקט ונקי.</p>
-    </div>
-
-    <div id="tocList" class="border-t border-[#C2B6A2]"><div class="skeleton h-16 my-3"></div><div class="skeleton h-16 my-3"></div><div class="skeleton h-16 my-3"></div></div>
-
-    <div class="text-center mt-10">
-      <a href="ktavim.html" class="btn-book" data-i18n="tocOpenAll">לעמוד הכתבים המלא</a>
-    </div>
-  </section>
-
-  <!-- CHAPTER II: BIOGRAPHY -->
-  <section id="about" class="bg-[#F1ECE3] border-y border-[#DDD5C7] py-24 px-6">
-    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-      <div class="md:col-span-4 space-y-4">
-        <p class="chapter-label" data-i18n="aboutEyebrow">פרק ב׳ · סיפור חייו</p>
-        <h2 class="font-serif-book text-4xl font-bold" data-i18n="aboutHeading">אודות אפרים</h2>
-        <div class="pt-3 flex items-center gap-3">
-          <img src="images/givati.jpg" alt="חטיבת גבעתי" class="w-11 h-11 rounded-full object-cover border border-[#C2B6A2]" />
-          <span class="text-xs text-[#635D54]">חטיבת גבעתי · 2021–2023</span>
+  <section id="about" class="paper-section py-24 md:py-32 px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
+      <div class="md:col-span-4 space-y-6">
+        <div>
+          <p class="eyebrow mb-2" data-i18n="aboutEyebrow">סיפור חייו</p>
+          <h2 class="font-serif-display text-4xl font-bold text-[#1E1C1A]" data-i18n="aboutTitle">אודות אפרים</h2>
+          <span class="hairline-short mt-4"></span>
+        </div>
+        <dl class="space-y-4 pt-2 border-t border-[#DFD8CD] text-sm">
+          <div class="pt-3"><dt class="text-[#878076] text-xs mb-0.5" data-i18n="factBornLabel">לידה</dt><dd class="text-[#1E1C1A] font-medium" data-i18n="factBornValue">כ״ו באדר תשס״ב (10.3.2002) · אלון שבות</dd></div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3"><dt class="text-[#878076] text-xs mb-0.5" data-i18n="factServiceLabel">שירות צבאי</dt><dd class="text-[#1E1C1A] font-medium" data-i18n="factServiceValue">התגייס ב־11.11.2021 · חטיבת גבעתי</dd></div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3"><dt class="text-[#878076] text-xs mb-0.5" data-i18n="factFallenLabel">נפל בקרב</dt><dd class="text-[#1E1C1A] font-medium" data-i18n="factFallenValue">ט״ו בטבת תשפ״ד (26.12.2023) · עזה</dd></div>
+          <div class="border-t border-[#DFD8CD]/70 pt-3"><dt class="text-[#878076] text-xs mb-0.5" data-i18n="factRestLabel">מנוחת עולמים</dt><dd class="text-[#1E1C1A] font-medium" data-i18n="factRestValue">החלקה הצבאית, בית העלמין כפר עציון</dd></div>
+        </dl>
+        <div class="pt-2 flex items-center gap-3">
+          <img src="images/givati.jpg" alt="חטיבת גבעתי" class="w-10 h-10 rounded-full object-cover border border-[#DFD8CD]" />
+          <span class="text-xs text-[#5E5951]">חטיבת גבעתי · Givati Brigade</span>
         </div>
       </div>
-      <div class="md:col-span-8 space-y-5 text-lg leading-[1.95] text-[#2C2925]">
+      <div class="md:col-span-8 space-y-6 text-lg md:text-[1.18rem] leading-[1.9] text-[#2F2C28]">
         <p data-i18n="aboutP1">בנם של ליאת ושמואל. נולד ביום כ״ו באדר תשס״ב (10.3.2002) באלון שבות, אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה.</p>
         <p data-i18n="aboutP2">ביום 11.11.2021 התגייס לצה״ל ושירת במסירות בחטיבת גבעתי. אפרים נשא איתו עומק של מחשבה, חיפוש כן אחר אמת ונוכחות שקטה שהאירה את סביבתו.</p>
         <p data-i18n="aboutP3">סמל אפרים יכמן נפל בקרב ביום ט״ו בטבת תשפ״ד (26.12.2023), בן עשרים ואחת בנופלו. הוא הובא למנוחות בחלקה הצבאית בבית העלמין כפר עציון, והותיר אחריו הורים ושישה אחים. לאחר נפילתו הועלה לדרגת סמל ראשון.</p>
@@ -279,84 +197,99 @@ html[lang="en"] .chapter-label { text-transform: uppercase; letter-spacing: 0.16
     </div>
   </section>
 
-  <!-- CHAPTER III: PHOTOGRAPHIC PLATES -->
-  <section id="gallery" class="max-w-6xl mx-auto px-6 py-24 md:py-28">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-      <div class="space-y-2">
-        <p class="chapter-label" data-i18n="galleryEyebrow">פרק ג׳ · לוחות צילום</p>
-        <h2 class="font-serif-book text-4xl md:text-5xl font-bold" data-i18n="galleryHeading">תמונות שנותרו</h2>
-      </div>
-      <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="btn-book self-start md:self-auto" data-i18n="galleryViewAll">לאלבום המלא ב־Google Photos</a>
-    </div>
-    <div id="galleryPlates" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"><div class="skeleton aspect-[4/3]"></div><div class="skeleton aspect-[4/3]"></div><div class="skeleton aspect-[4/3]"></div></div>
-  </section>
-
-  <!-- CHAPTER IV: LETTERS & MEMORIES -->
-  <section id="memories" class="bg-[#F1ECE3] border-y border-[#DDD5C7] py-24 px-6">
+  <section id="ktavim" class="stone-section py-24 md:py-28 px-6">
     <div class="max-w-5xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-        <div class="space-y-2">
-          <p class="chapter-label" data-i18n="memoriesEyebrow">פרק ד׳ · שוליים והדים</p>
-          <h2 class="font-serif-book text-4xl md:text-5xl font-bold" data-i18n="memoriesHeading">מכתבים וזכרונות</h2>
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="ktavimEyebrow">מילים שנשארו</p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="ktavimHeading">כתבי אפרים</h2>
+          <p class="text-[#5E5951] text-base md:text-lg pt-1" data-i18n="ktavimIntro">מחשבותיו, הגיגיו והשקפת עולמו של אפרים – כפי שכתב אותן בעצמו.</p>
         </div>
-        <a href="memories.html" class="btn-book self-start md:self-auto" data-i18n="memoriesViewAll">לכל המכתבים והזיכרונות</a>
+        <a href="ktavim.html" class="btn-editorial self-start md:self-auto" data-i18n="ktavimViewAll">לכל הכתבים</a>
       </div>
-      <div id="memoriesSpread" class="grid gap-12 grid-cols-1 md:grid-cols-2"><div class="skeleton h-40"></div><div class="skeleton h-40"></div></div>
+      <div id="ktavimPreview" class="grid gap-x-12 gap-y-4 grid-cols-1 md:grid-cols-2"><div class="skeleton h-44"></div><div class="skeleton h-44"></div></div>
     </div>
   </section>
 
-  <!-- CHAPTER V: CINEMA BAND -->
-  <section id="videos" class="bg-[#15181C] text-[#F9F6F0] py-24 px-6">
+  <section id="gallery" class="paper-section py-24 md:py-28 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="space-y-2 max-w-xl">
-          <p class="chapter-label" data-i18n="videosEyebrow">פרק ה׳ · קול ותנועה</p>
-          <h2 class="font-serif-book text-4xl md:text-5xl font-bold" data-i18n="videosHeading">סרטונים לזכר אפרים</h2>
-          <p class="text-[#B8B0A3]" data-i18n="videosIntro">קטעים מצולמים, שירים והספדים שנאספו כדי לזכור, להוקיר ולשתף.</p>
+          <p class="eyebrow" data-i18n="galleryEyebrow">רגעים שנותרו</p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="galleryHeading">גלריית תמונות</h2>
+          <p class="text-[#5E5951] text-base" data-i18n="galleryIntro">מבחר תמונות מאלבום הזיכרון. לחצו על תמונה לצפייה מוגדלת.</p>
         </div>
-        <a href="videos.html" class="btn-book-light self-start md:self-auto" data-i18n="videosViewAll">לכל הסרטונים</a>
+        <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="btn-editorial self-start md:self-auto" data-i18n="galleryViewAll">לאלבום המלא ב־Google Photos</a>
+      </div>
+      <div id="galleryPreview" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"><div class="skeleton aspect-[4/3]"></div><div class="skeleton aspect-[4/3]"></div><div class="skeleton aspect-[4/3]"></div></div>
+    </div>
+  </section>
+
+  <section id="memories" class="stone-section py-24 md:py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="memoriesEyebrow">הדים ואהבה</p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#1E1C1A]" data-i18n="memoriesHeading">מכתבים וזכרונות</h2>
+          <p class="text-[#5E5951] text-base" data-i18n="memoriesIntro">סיפורים, מכתבים וזיכרונות שנכתבו על ידי חברים, מפקדים ובני משפחה.</p>
+        </div>
+        <a href="memories.html" class="btn-editorial self-start md:self-auto" data-i18n="memoriesViewAll">לכל המכתבים והזיכרונות</a>
+      </div>
+      <div id="memoriesPreview" class="grid gap-12 grid-cols-1 md:grid-cols-2"><div class="skeleton h-40"></div><div class="skeleton h-40"></div></div>
+    </div>
+  </section>
+
+  <section id="videos" class="cinema-section py-24 md:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-xl">
+          <p class="eyebrow" data-i18n="videosEyebrow">קול ותנועה</p>
+          <h2 class="font-serif-display text-4xl md:text-5xl font-bold text-[#FAF8F5]" data-i18n="videosHeading">סרטונים לזכר אפרים</h2>
+          <p class="text-[#B7B0A4] text-base" data-i18n="videosIntro">קטעים מצולמים, שירים והספדים שנאספו כדי לזכור, להוקיר ולשתף.</p>
+        </div>
+        <a href="videos.html" class="btn-editorial-light self-start md:self-auto" data-i18n="videosViewAll">לכל הסרטונים</a>
       </div>
       <div class="grid gap-8 grid-cols-1 md:grid-cols-2">
-        <div class="aspect-video bg-black border border-white/10"><iframe class="w-full h-full" src="https://www.youtube.com/embed/ZpiBhteibZM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="aspect-video bg-black border border-white/10"><iframe class="w-full h-full" src="https://www.youtube.com/embed/LEJ2h6bgmoM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="aspect-video bg-black overflow-hidden border border-white/10"><iframe class="w-full h-full" src="https://www.youtube.com/embed/ZpiBhteibZM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="aspect-video bg-black overflow-hidden border border-white/10"><iframe class="w-full h-full" src="https://www.youtube.com/embed/LEJ2h6bgmoM" title="סרטון לזכר אפרים יכמן" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       </div>
     </div>
   </section>
 
-  <!-- LEAVE A PAGE IN THE BOOK -->
-  <section id="share-memory" class="max-w-2xl mx-auto px-6 py-24">
-    <div class="text-center space-y-3 mb-12">
-      <p class="chapter-label" data-i18n="formEyebrow">הוסיפו עמוד לספר</p>
-      <h2 class="font-serif-book text-4xl font-bold" data-i18n="formHeading">שלחו זיכרון או מכתב</h2>
-      <p class="text-sm text-[#635D54]" data-i18n="formNote">כל מכתב וזיכרון נקרא ומאושר על ידי המשפחה לפני פרסומו באתר.</p>
+  <section id="share-memory" class="paper-section py-24 md:py-28 px-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center space-y-3 mb-12">
+        <p class="eyebrow" data-i18n="formEyebrow">הוסיפו לדף הזיכרון</p>
+        <h2 class="font-serif-display text-4xl font-bold text-[#1E1C1A]" data-i18n="formHeading">שלחו זיכרון או מכתב</h2>
+        <p class="text-sm text-[#5E5951]" data-i18n="formNote">כל זיכרון או מכתב שנשלח עובר אישור של המשפחה לפני פרסומו באתר.</p>
+      </div>
+      <form id="memoryForm" class="space-y-8">
+        <div><input type="text" id="senderName" required class="archival-input" placeholder="שמך המלא" data-i18n-placeholder="formNamePlaceholder" /></div>
+        <div><textarea id="memoryMessage" rows="5" required class="archival-input resize-y" placeholder="כתבו כאן זיכרון, סיפור קצר או מכתב לאפרים ולמשפחה..." data-i18n-placeholder="formMessagePlaceholder"></textarea></div>
+        <div class="text-center pt-2"><button type="submit" id="memorySubmitBtn" class="btn-editorial-dark px-10" data-i18n="formSubmit">שליחת הזיכרון</button></div>
+        <p id="memoryStatus" class="hidden text-center text-sm font-medium"></p>
+      </form>
     </div>
-    <form id="memoryForm" class="space-y-8">
-      <input type="text" id="senderName" required class="archival-input" placeholder="שמך המלא" data-i18n-placeholder="formNamePlaceholder" />
-      <textarea id="memoryMessage" rows="5" required class="archival-input resize-y" placeholder="כתבו כאן זיכרון, סיפור או מכתב לאפרים ולמשפחה..." data-i18n-placeholder="formMessagePlaceholder"></textarea>
-      <div class="text-center"><button type="submit" id="memorySubmitBtn" class="btn-book-solid px-10" data-i18n="formSubmit">שליחה לספר הזיכרון</button></div>
-      <p id="memoryStatus" class="hidden text-center text-sm font-medium"></p>
-    </form>
   </section>
 
-  <!-- DONATE -->
-  <section class="bg-[#F1ECE3] border-t border-[#DDD5C7] py-20 px-6">
+  <section id="donate" class="stone-section py-20 px-6">
     <div class="max-w-2xl mx-auto text-center space-y-5">
-      <p class="chapter-label" data-i18n="donateEyebrow">המשך דרכו</p>
-      <h2 class="font-serif-book text-3xl md:text-4xl font-bold" data-i18n="donateHeading">תרומה לזכר אפרים</h2>
-      <p class="text-[#635D54] leading-relaxed balanced" data-i18n="donateText">תרומתכם מסייעת לקדם יוזמות חינוכיות, חברתיות וקהילתיות לזכרו של סמ״ר אפרים יכמן ז״ל – לוחם גבעתי, מנהיג ודמות מופת.</p>
-      <div class="pt-2"><a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target="_blank" rel="noopener noreferrer" class="btn-book-solid" data-i18n="donateButton">לתרומה לפרויקטים לזכרו</a></div>
+      <p class="eyebrow" data-i18n="donateEyebrow">המשך דרכו</p>
+      <h2 class="font-serif-display text-3xl md:text-4xl font-bold text-[#1E1C1A]" data-i18n="donateHeading">תרומה לזכר אפרים</h2>
+      <p class="text-base md:text-lg text-[#5E5951] leading-relaxed balanced" data-i18n="donateText">תרומתכם מסייעת לקדם יוזמות חינוכיות, חברתיות וקהילתיות לזכרו של סמ״ר אפרים יכמן ז״ל – לוחם גבעתי, מנהיג ודמות מופת.</p>
+      <div class="pt-3"><a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target="_blank" rel="noopener noreferrer" class="btn-editorial-dark" data-i18n="donateButton">לתרומה לפרויקטים לזכרו</a></div>
     </div>
   </section>
 
-  <footer class="bg-[#15181C] text-[#EAE4D9] py-16 px-6 border-t border-white/10">
+  <footer class="cinema-section border-t border-white/10 py-14 px-6">
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-10 text-center md:text-start">
       <div class="space-y-3">
         <div class="flex items-center justify-center md:justify-start gap-2.5">
           <span class="candle-flame" aria-hidden="true"></span>
-          <p class="font-serif-book text-xl text-white" data-i18n="footerMemory">לזכרו של סמ״ר אפרים יכמן ז״ל</p>
+          <p class="font-serif-display text-xl text-white" data-i18n="footerMemory">לזכרו של סמ״ר אפרים יכמן ז״ל</p>
         </div>
-        <p class="text-sm text-[#B8B0A3]" data-i18n="footerDates">כ״ו באדר תשס״ב – ט״ו בטבת תשפ״ד · 2002–2023</p>
-        <p class="text-xs text-[#888075]" data-i18n="footerNote">האתר הוקם באהבה על ידי משפחה וחברים.</p>
+        <p class="text-sm text-[#B7B0A4]" data-i18n="footerDates">כ״ו באדר תשס״ב – ט״ו בטבת תשפ״ד · 2002–2023</p>
+        <p class="text-xs text-[#878076]" data-i18n="footerNote">האתר הוקם באהבה על ידי משפחה וחברים.</p>
       </div>
       <div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-sm text-[#D6D0C5]">
         <a href="ktavim.html" class="hover:text-white transition" data-i18n="navKtavim">כתבי אפרים</a>
@@ -364,7 +297,7 @@ html[lang="en"] .chapter-label { text-transform: uppercase; letter-spacing: 0.16
         <a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="navGallery">גלריה</a>
         <a href="videos.html" class="hover:text-white transition" data-i18n="navVideos">סרטונים</a>
         <a href="articles.html" class="hover:text-white transition" data-i18n="navArticles">כתבות</a>
-        <a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target="_blank" rel="noopener noreferrer" class="text-[#DFC498] hover:text-[#F4E0BE] transition" data-i18n="donateHeading">תרומה לזכר אפרים</a>
+        <a href="https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he" target="_blank" rel="noopener noreferrer" class="text-[#D9B982] hover:text-[#F0D9AD] transition" data-i18n="donateHeading">תרומה לזכר אפרים</a>
       </div>
     </div>
   </footer>
@@ -374,13 +307,11 @@ window.GOOGLE_PHOTOS_URL = 'https://photos.google.com/share/AF1QipN89f_2HUaJEG21
 window.DONATE_URL = 'https://www.peach-in.com/cmp/MGsVpsm3l?ref=DI5K1che&lang=he';
 window.BACKUP_KTAVIM = [{"id": "backup-1", "title": "הצמד בעמדה", "content": "מחפש להתחבר לאדם שממולו לשמוע מה הסיפור האמיתי, להציק אבל בטעם טוב לחפור אבל לא להיות מדי קרוב. לפעמים בסוף נמאס ולא נעים, לפעמים הדברים החשוכים ביותר מתגלים.\nלפעמים אנשים נפתחים בשנייה, מחפשים לספר, ולפעמים הכל חבוי בהסתר\nהניסיון במפגש הנשמות כחיבור ואיחוד השתדלות עושים ולחם על פני המים שולחים. \nדיבור דבר כה עוצמתי שנזכה לפעול איתו לטוב.\n"}, {"id": "backup-2", "title": "מטבח", "content": "חווית הלא לשמה היא לא חיובית . חווית יראת העונש היא לעשות את המינימום המוחלט. לשכוח את האידיאלים ולשקוע בקטנות. לצאת לידי חובה ולא יותר וגם את זה המינימלי ביותר.\nרוצה לחיות חיי גדלות עם אידיאלים נוצצים כשהכל ברור ואין שום ריק בפנים. שאלוקים מאיר באור גדול את הנשמה שצמאה לכחול, שהוא התכלת שדומה לים וכסא השמים\nהלוואי וניתן ליעוד להתממש. שנוכל למצוא בכל רגע קטן את היש. שכולנו נתאחד ונתגבש וביחד ביראה נעבדך כימי עולם. נכסוף אליך כסיפות משמעותיות כמו פעם. \n"}, {"id": "backup-3", "title": "חילול המוזיקה והאידיאה", "content": "חילול המוזיקה הוא דבר יום יומי, אקורד, 2 וזהו, לפעמים מוסיפים קצת תוכן לא משמעותי וגם כשסוף סוף יש משמעות זה עוד חברה ועוד כאב על אהבת נעורים, צעקת שבר שלא הוגן ושכל החיים דפוקים. סתם בלבולי מילים, והכל בלי שום טיפת הרמוניה, בלי שאיפה של שלום בין צלילים, רק קליט קליט קליט, חוסר משמעות וחוסר מוזיקה השילוב הראוי של חילול המוזיקה. נתחיל עם להשמיד את התופים יוצרי הקצב העוצמתי, נמשיך עם חיסול צלילי המחשב שרק מלאכותיות הם מוסיפים, נחזור לאותנטיות של פעם ובעיקר לנשמה שמתה כבר להוציא את אמיתתה.\n"}, {"id": "backup-4", "title": "הסדר", "content": "\"הסדר\" זה כואב , זה לכאורה פשרה ואת זה אני לא אוהב. עם זמן אינסופי היינו עושים הכל 2.8 + קבע ארוך. \nאך הזמן מוגבל והשניות מתקדמות, והתורה חסרה. אוי כמה חסרה לעמ\"י. מרגיש שהגענו לימות המשיח והחבל מתארך* ויש צורך במשיכה למעלה.\nבמיוחד שמדובר בחיי הגדוד הבינוניים, לא חיי גדלות סיירתים או פיקודיים (שגם הם במקומם מונחים...).\nאתגר הבינוניות הוא גדול ולחיות אותו כאידיאל כשאחרים לא הוא קשה כפליים.\nלכן הפשרה מחפשת לתת תרומה משמעותית אך לפגוע במידתיות בלימוד. צו השעה הכפול יוצר חיים של פשרה\n"}, {"id": "backup-5", "title": "הרהורים", "content": "יש לי הרהורים רעים. לא רוצה אותם עוד בחיים. מאיפה הם נובעים? מה עוד אפשר לתקן, מאיזה כיוון מגיעים? איפה התשובה המנחמת? כואבת ככל שתהיה, אך משלמת אותך. מי הוא בעל המחשבות? מהיכן הם מגיעות?\nלגוף יש עוצמות וצריך להכיר בהם. \nאני רק בנאדם ולא להכל יש לי תשובות. \nהלב מחפש מפלט חדש לניתוב האנרגיות. \n"}];
 window.BACKUP_MEMORIES = [{"id": "backup-1", "name": "חבר של אפרים", "message": "תורנות מטבח עם אפרים בטירונות שלנו היה שבוע שבו המחלקה התפצלה לשתיים. חצי היו בשמירות במטווחים וחצי היו בתורנות מטבח. אפריים ואני היינו חלק מהחבריה שנשארו לתורנות מטבח. בהתחלה התלהבנו, חשבנו שהרווחנו... אנחנו ישנים בחדרים, יש לנו בית כנסת, אנחנו אוכלים טוב בחדר אוכל, תייש רציני... עד שהתחיל השבוע. התורנות מטבח זה אחד הדברים המתישים שאפשר לעשות. קמים עוד לפני שהשמש זורחת בשביל להתפלל, עובדים ממש כל היום ומסיימים באזור 21:00-22:00 בערב, כשהעבודה היא לנקות ולקרצף, לנקות ולקרצף, כל היום. מדי פעם גם לזרוק זבל. ככה במשך כל השבוע. בתוך המטבח היו כמה משימות, חלקן יותר נחשקות וחלקן פחות... המשימה הכי פחות טובה הייתה לשטוף גסטרונומים. (כמובן שאפרים התנדב למשימה הזאת כמה פעמים). ובאחד הימים אני זוכר שהטבחים ממש הגזימו. הם ראו שאנחנו הביינישים עושים עבודה טובה, והם החליטו להנפיץ עלינו כל מיני משימות, כמו לנקות תקרה, לקרצף ידיות... ועוד כל מיני משימות מונפצות. אני זוכר שככל שהתקדם היום אני יותר ויותר התחרפנתי ואיבדתי סבלנות כלפי הטבחים והמשימות שהם נתנו..."}];
-window.CURATED_QUOTES = [{"text": "היופי האמיתי הוא האמת", "source": "אפרים יכמן"}, {"text": "דיבור דבר כה עוצמתי — שנזכה לפעול איתו לטוב.", "source": "מתוך ״הצמד בעמדה״"}, {"text": "רוצה לחיות חיי גדלות עם אידיאלים נוצצים כשהכל ברור ואין שום ריק בפנים.", "source": "מתוך ״מטבח״"}, {"text": "נחזור לאותנטיות של פעם, ובעיקר לנשמה שמתה כבר להוציא את אמיתתה.", "source": "מתוך ״חילול המוזיקה והאידיאה״"}, {"text": "אתגר הבינוניות הוא גדול, ולחיות אותו כאידיאל כשאחרים לא — הוא קשה כפליים.", "source": "מתוך ״הסדר״"}, {"text": "אני רק בנאדם ולא להכל יש לי תשובות.", "source": "מתוך ״הרהורים״"}];
-window.HEBREW_NUMS = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','יא','יב','יג','יד','טו','טז','יז','יח','יט','כ','כא','כב','כג','כד'];
 
 window.SITE_I18N = {
   he: {
-    siteTitle: 'ספר הזיכרון – אפרים יכמן',
-    navHome: 'השער',
+    siteTitle: 'לזכרו של אפרים יכמן',
+    navHome: 'דף הבית',
     navKtavim: 'כתבי אפרים',
     navMemories: 'מכתבים וזכרונות',
     navGallery: 'גלריה',
@@ -391,53 +322,57 @@ window.SITE_I18N = {
     searchButton: 'חיפוש',
     searchLoading: 'מחפש...',
     searchEmpty: 'לא נמצאו תוצאות עבור החיפוש שלך.',
-    coverEyebrow: 'ספר זיכרון ומכתבים · תשס״ב – תשפ״ד',
-    coverQuote: '״היופי האמיתי הוא האמת״',
-    coverName: 'אפרים יכמן',
-    coverRole: 'סמ״ר · חטיבת גבעתי · אלון שבות',
-    coverFamily: 'בן ליאת ושמואל · אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה',
-    coverDate: 'נפל בקרב בעזה · ט״ו בטבת תשפ״ד (26.12.2023) · בן 21 בנופלו',
-    coverCta: 'פתיחת הספר — לכתבי אפרים',
-    coverPlateCaption: 'אפרים יכמן ז״ל · תשס״ב–תשפ״ד',
-    quoteEyebrow: 'משפט מתוך כתביו',
-    quoteNext: 'משפט נוסף',
-    quoteShare: 'שמירת כרטיס ציטוט',
-    tocEyebrow: 'פרק א׳ · בקולו שלו',
-    tocHeading: 'כתבי אפרים',
-    tocIntro: 'בחרו קטע מתוכן העניינים כדי לפתוח אותו בחדר קריאה שקט ונקי.',
-    tocOpenAll: 'לעמוד הכתבים המלא',
-    readerClose: 'סגירה',
-    readerPrev: '← הקטע הקודם',
-    readerNext: 'הקטע הבא →',
-    readerPrint: 'הדפסה',
-    aboutEyebrow: 'פרק ב׳ · סיפור חייו',
-    aboutHeading: 'אודות אפרים',
+    heroEyebrow: 'סמ״ר · חטיבת גבעתי · תשס״ב – תשפ״ד',
+    heroQuote: '״היופי האמיתי הוא האמת״',
+    heroName: 'אפרים יכמן',
+    heroFamily: 'בן ליאת ושמואל · אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה',
+    heroDate: 'נפל בקרב בעזה · ט״ו בטבת תשפ״ד (26.12.2023) · בן 21 בנופלו',
+    aboutEyebrow: 'סיפור חייו',
+    aboutTitle: 'אודות אפרים',
+    factBornLabel: 'לידה',
+    factBornValue: 'כ״ו באדר תשס״ב (10.3.2002) · אלון שבות',
+    factServiceLabel: 'שירות צבאי',
+    factServiceValue: 'התגייס ב־11.11.2021 · חטיבת גבעתי',
+    factFallenLabel: 'נפל בקרב',
+    factFallenValue: 'ט״ו בטבת תשפ״ד (26.12.2023) · עזה',
+    factRestLabel: 'מנוחת עולמים',
+    factRestValue: 'החלקה הצבאית, בית העלמין כפר עציון',
     aboutP1: 'בנם של ליאת ושמואל. נולד ביום כ״ו באדר תשס״ב (10.3.2002) באלון שבות, אח לאלישבע, בנימין, יוסף, חנה, אביגיל ורבקה.',
     aboutP2: 'ביום 11.11.2021 התגייס לצה״ל ושירת במסירות בחטיבת גבעתי. אפרים נשא איתו עומק של מחשבה, חיפוש כן אחר אמת ונוכחות שקטה שהאירה את סביבתו.',
     aboutP3: 'סמל אפרים יכמן נפל בקרב ביום ט״ו בטבת תשפ״ד (26.12.2023), בן עשרים ואחת בנופלו. הוא הובא למנוחות בחלקה הצבאית בבית העלמין כפר עציון, והותיר אחריו הורים ושישה אחים. לאחר נפילתו הועלה לדרגת סמל ראשון.',
-    galleryEyebrow: 'פרק ג׳ · לוחות צילום',
-    galleryHeading: 'תמונות שנותרו',
+    ktavimEyebrow: 'מילים שנשארו',
+    ktavimHeading: 'כתבי אפרים',
+    ktavimIntro: 'מחשבותיו, הגיגיו והשקפת עולמו של אפרים – כפי שכתב אותן בעצמו.',
+    ktavimViewAll: 'לכל הכתבים',
+    ktavimEmpty: 'אין עדיין כתבים להצגה.',
+    galleryEyebrow: 'רגעים שנותרו',
+    galleryHeading: 'גלריית תמונות',
+    galleryIntro: 'מבחר תמונות מאלבום הזיכרון. לחצו על תמונה לצפייה מוגדלת.',
     galleryViewAll: 'לאלבום המלא ב־Google Photos',
-    memoriesEyebrow: 'פרק ד׳ · שוליים והדים',
+    memoriesEyebrow: 'הדים ואהבה',
     memoriesHeading: 'מכתבים וזכרונות',
+    memoriesIntro: 'סיפורים, מכתבים וזיכרונות שנכתבו על ידי חברים, מפקדים ובני משפחה.',
     memoriesViewAll: 'לכל המכתבים והזיכרונות',
-    videosEyebrow: 'פרק ה׳ · קול ותנועה',
+    memoriesEmpty: 'אין עדיין זיכרונות להצגה.',
+    videosEyebrow: 'קול ותנועה',
     videosHeading: 'סרטונים לזכר אפרים',
     videosIntro: 'קטעים מצולמים, שירים והספדים שנאספו כדי לזכור, להוקיר ולשתף.',
     videosViewAll: 'לכל הסרטונים',
     videosEmpty: 'אין סרטונים בקטגוריה זו עדיין.',
-    tabEphraim: 'אפרים', tabSongs: 'שירים', tabHespedim: 'הספדים',
-    articlesEyebrow: 'ארכיון כתבות',
+    tabEphraim: 'אפרים',
+    tabSongs: 'שירים',
+    tabHespedim: 'הספדים',
+    articlesEyebrow: 'בתקשורת',
     articlesHeading: 'כתבות על אפרים',
     articlesIntro: 'אוסף כתבות ומאמרים שפורסמו על פועלו ודרכו של אפרים יכמן ז״ל.',
     articlesRead: 'לקריאת הכתבה',
     articlesEmpty: 'אין עדיין כתבות להצגה.',
-    formEyebrow: 'הוסיפו עמוד לספר',
+    formEyebrow: 'הוסיפו לדף הזיכרון',
     formHeading: 'שלחו זיכרון או מכתב',
-    formNote: 'כל מכתב וזיכרון נקרא ומאושר על ידי המשפחה לפני פרסומו באתר.',
+    formNote: 'כל זיכרון או מכתב שנשלח עובר אישור של המשפחה לפני פרסומו באתר.',
     formNamePlaceholder: 'שמך המלא',
-    formMessagePlaceholder: 'כתבו כאן זיכרון, סיפור או מכתב לאפרים ולמשפחה...',
-    formSubmit: 'שליחה לספר הזיכרון',
+    formMessagePlaceholder: 'כתבו כאן זיכרון, סיפור קצר או מכתב לאפרים ולמשפחה...',
+    formSubmit: 'שליחת הזיכרון',
     formSending: 'שולח...',
     formSuccess: 'הזיכרון נשלח בהצלחה וממתין לאישור המשפחה. תודה ששיתפת.',
     formError: 'לא הצלחנו לשלוח כרגע. אנא נסו שוב בעוד רגע.',
@@ -448,11 +383,16 @@ window.SITE_I18N = {
     footerMemory: 'לזכרו של סמ״ר אפרים יכמן ז״ל',
     footerDates: 'כ״ו באדר תשס״ב – ט״ו בטבת תשפ״ד · 2002–2023',
     footerNote: 'האתר הוקם באהבה על ידי משפחה וחברים.',
-    loginTitle: 'כניסת מנהל', loginUser: 'שם משתמש', loginPass: 'סיסמה', loginBtn: 'התחברות', loginErr: 'שם משתמש או סיסמה שגויים',
+    readMore: 'קראו עוד',
+    loginTitle: 'כניסת מנהל',
+    loginUser: 'שם משתמש',
+    loginPass: 'סיסמה',
+    loginBtn: 'התחברות',
+    loginErr: 'שם משתמש או סיסמה שגויים',
   },
   en: {
-    siteTitle: 'The Book of Ephraim Jackman',
-    navHome: 'Cover',
+    siteTitle: 'In Memory of Ephraim Jackman',
+    navHome: 'Home',
     navKtavim: 'Writings',
     navMemories: 'Letters & Memories',
     navGallery: 'Gallery',
@@ -463,53 +403,57 @@ window.SITE_I18N = {
     searchButton: 'Search',
     searchLoading: 'Searching...',
     searchEmpty: 'No results found for your search.',
-    coverEyebrow: 'A Memorial Book & Letters · 2002 – 2023',
-    coverQuote: '"True beauty is truth"',
-    coverName: 'Ephraim Jackman',
-    coverRole: 'Staff Sgt. · Givati Brigade · Alon Shvut',
-    coverFamily: 'Son of Liat & Shmuel · Brother of Elisheva, Binyamin, Yosef, Chana, Avigail & Rivka',
-    coverDate: 'Fell in battle in Gaza · 15 Tevet 5784 (December 26, 2023) · Age 21',
-    coverCta: "Open the Book — Ephraim's Writings",
-    coverPlateCaption: 'Ephraim Jackman, z"l · 2002–2023',
-    quoteEyebrow: 'A Line From His Writings',
-    quoteNext: 'Another line',
-    quoteShare: 'Save quote card',
-    tocEyebrow: 'Chapter I · In His Own Voice',
-    tocHeading: "Ephraim's Writings",
-    tocIntro: 'Select any chapter below to open it inside a quiet, distraction-free reading room.',
-    tocOpenAll: 'Full Writings Archive',
-    readerClose: 'Close',
-    readerPrev: '← Previous',
-    readerNext: 'Next →',
-    readerPrint: 'Print',
-    aboutEyebrow: 'Chapter II · His Life',
-    aboutHeading: 'About Ephraim',
+    heroEyebrow: 'Staff Sgt. · Givati Brigade · 2002 – 2023',
+    heroQuote: '"True beauty is truth"',
+    heroName: 'Ephraim Jackman',
+    heroFamily: 'Son of Liat & Shmuel · Brother of Elisheva, Binyamin, Yosef, Chana, Avigail & Rivka',
+    heroDate: 'Fell in battle in Gaza · 15 Tevet 5784 (December 26, 2023) · Age 21',
+    aboutEyebrow: 'His Story',
+    aboutTitle: 'About Ephraim',
+    factBornLabel: 'Born',
+    factBornValue: 'March 10, 2002 (26 Adar 5762) · Alon Shvut',
+    factServiceLabel: 'Service',
+    factServiceValue: 'Enlisted Nov 11, 2021 · Givati Brigade',
+    factFallenLabel: 'Fell in Battle',
+    factFallenValue: 'December 26, 2023 (15 Tevet 5784) · Gaza',
+    factRestLabel: 'Resting Place',
+    factRestValue: 'Military Section, Kfar Etzion Cemetery',
     aboutP1: 'Son of Liat and Shmuel. Born on 26 Adar 5762 (March 10, 2002) in Alon Shvut, brother to Elisheva, Binyamin, Yosef, Chana, Avigail, and Rivka.',
     aboutP2: 'On November 11, 2021, he enlisted in the IDF and served with dedication in the Givati Brigade. Ephraim carried a rare depth of thought, an honest search for truth, and a quiet warmth that lit up those around him.',
     aboutP3: 'Sgt. Ephraim Jackman fell in battle in Gaza on 15 Tevet 5784 (December 26, 2023) at the age of 21. He was laid to rest in the military section of the Kfar Etzion cemetery, survived by his parents and six siblings. Following his death, he was posthumously promoted to Staff Sergeant.',
-    galleryEyebrow: 'Chapter III · Photographic Plates',
-    galleryHeading: 'Saved Photographs',
+    ktavimEyebrow: 'In His Own Words',
+    ktavimHeading: "Ephraim's Writings",
+    ktavimIntro: "Thoughts, reflections, and essays written by Ephraim himself — preserved here for us to return to.",
+    ktavimViewAll: 'Read All Writings',
+    ktavimEmpty: 'No writings to display yet.',
+    galleryEyebrow: 'Selected Photographs',
+    galleryHeading: 'Photo Gallery',
+    galleryIntro: 'A curated selection from the memorial album. Select any photo to view it full screen.',
     galleryViewAll: 'Open Full Google Photos Album',
-    memoriesEyebrow: 'Chapter IV · Marginalia & Voices',
+    memoriesEyebrow: 'Shared Stories',
     memoriesHeading: 'Letters & Memories',
+    memoriesIntro: 'Letters, stories, and memories written by friends, fellow soldiers, and family.',
     memoriesViewAll: 'Read All Memories',
-    videosEyebrow: 'Chapter V · Sight & Sound',
+    memoriesEmpty: 'No memories to display yet.',
+    videosEyebrow: 'Sight & Sound',
     videosHeading: 'Videos in Memory of Ephraim',
     videosIntro: 'Recorded clips, songs, and eulogies gathered to remember, honor, and share his legacy.',
     videosViewAll: 'View All Videos',
     videosEmpty: 'No videos in this category yet.',
-    tabEphraim: 'Ephraim', tabSongs: 'Songs', tabHespedim: 'Eulogies',
+    tabEphraim: 'Ephraim',
+    tabSongs: 'Songs',
+    tabHespedim: 'Eulogies',
     articlesEyebrow: 'Press Archive',
     articlesHeading: 'Articles About Ephraim',
     articlesIntro: 'A collection of articles and essays published about the life and legacy of Ephraim Jackman, z"l.',
     articlesRead: 'Read Article',
     articlesEmpty: 'No articles to display yet.',
-    formEyebrow: 'Add a Page to the Book',
+    formEyebrow: 'Contribute',
     formHeading: 'Share a Memory or Letter',
-    formNote: 'Every letter and memory is gently reviewed by the family before appearing on the site.',
+    formNote: 'Every submission is gently reviewed by the family before appearing on the site.',
     formNamePlaceholder: 'Your name',
-    formMessagePlaceholder: 'Write a memory, a story, or a letter for Ephraim and his family...',
-    formSubmit: 'Send to the Memorial Book',
+    formMessagePlaceholder: 'Share a memory, a story, or a letter for Ephraim and his family...',
+    formSubmit: 'Send Memory',
     formSending: 'Sending...',
     formSuccess: 'Thank you — your memory was sent and is awaiting family approval.',
     formError: 'We could not send your message right now. Please try again shortly.',
@@ -520,15 +464,26 @@ window.SITE_I18N = {
     footerMemory: 'In loving memory of Staff Sgt. Ephraim Jackman, z"l',
     footerDates: 'March 10, 2002 – December 26, 2023 · Alon Shvut',
     footerNote: 'Created with love by family and friends.',
-    loginTitle: 'Admin Sign In', loginUser: 'Username', loginPass: 'Password', loginBtn: 'Sign In', loginErr: 'Incorrect username or password',
+    readMore: 'Read full piece',
+    loginTitle: 'Admin Sign In',
+    loginUser: 'Username',
+    loginPass: 'Password',
+    loginBtn: 'Sign In',
+    loginErr: 'Incorrect username or password',
   }
 };
 
-window.esc = (s) => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-window.ensureHttps = (u) => { if (!u) return '#'; const s = String(u).trim(); return s.startsWith('http://') ? s.replace(/^http:\/\//i,'https://') : s; };
-window.getLang = () => localStorage.getItem('siteLang') === 'en' ? 'en' : 'he';
-window.t = (k) => { const l = window.getLang(); return (window.SITE_I18N[l] && window.SITE_I18N[l][k]) || window.SITE_I18N.he[k] || k; };
-window.applyI18n = () => {
+window.esc = function (s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+};
+window.ensureHttps = function (u) {
+  if (!u) return '#';
+  const s = String(u).trim();
+  return s.startsWith('http://') ? s.replace(/^http:\/\//i, 'https://') : s;
+};
+window.getLang = function () { return localStorage.getItem('siteLang') === 'en' ? 'en' : 'he'; };
+window.t = function (k) { const l = window.getLang(); return (window.SITE_I18N[l] && window.SITE_I18N[l][k]) || window.SITE_I18N.he[k] || k; };
+window.applyI18n = function () {
   const lang = window.getLang();
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
@@ -537,177 +492,110 @@ window.applyI18n = () => {
   const btn = document.getElementById('langToggleBtn');
   if (btn) btn.textContent = window.t('langToggle');
 };
-window.toggleLang = () => { localStorage.setItem('siteLang', window.getLang() === 'he' ? 'en' : 'he'); window.applyI18n(); window.dispatchEvent(new CustomEvent('langchange')); };
-window.fetchWithTimeout = async (url, opts, ms) => {
-  const c = new AbortController(); const timer = setTimeout(() => c.abort(), ms || 5000);
-  try { const r = await fetch(url, Object.assign({}, opts || {}, { signal: c.signal })); clearTimeout(timer); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
-  catch (e) { clearTimeout(timer); throw e; }
-};
-
-// Reading progress hairline
-window.addEventListener('scroll', () => {
-  const bar = document.getElementById('bookProgress');
-  if (!bar) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-});
-
-// Shareable Quote Card Generator (downloads clean PNG)
-window.downloadQuoteCard = function (quoteText, sourceText) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080; canvas.height = 1080;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#F9F6F0'; ctx.fillRect(0, 0, 1080, 1080);
-  ctx.strokeStyle = '#C2B6A2'; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 968, 968);
-  ctx.strokeStyle = '#DDD5C7'; ctx.lineWidth = 1; ctx.strokeRect(72, 72, 936, 936);
-  ctx.fillStyle = '#A8844E'; ctx.fillRect(490, 180, 100, 3);
-  ctx.fillStyle = '#1A1816'; ctx.textAlign = 'center'; ctx.direction = 'rtl';
-  ctx.font = 'bold 58px "Frank Ruhl Libre", Georgia, serif';
-  const words = ('״' + quoteText + '״').split(' ');
-  const lines = []; let cur = '';
-  words.forEach((w) => {
-    const test = cur ? cur + ' ' + w : w;
-    if (ctx.measureText(test).width > 760) { lines.push(cur); cur = w; } else { cur = test; }
-  });
-  if (cur) lines.push(cur);
-  const startY = 500 - ((lines.length - 1) * 44);
-  lines.forEach((l, i) => ctx.fillText(l, 540, startY + i * 88));
-  ctx.fillStyle = '#A8844E'; ctx.font = '500 28px "Heebo", sans-serif';
-  ctx.fillText(sourceText || '', 540, startY + lines.length * 88 + 36);
-  ctx.fillStyle = '#635D54'; ctx.font = '600 26px "Frank Ruhl Libre", serif';
-  ctx.fillText('לזכרו של סמ״ר אפרים יכמן ז״ל  ·  ephraimjackman.com', 540, 940);
-  const a = document.createElement('a');
-  a.download = 'ephraim-quote.png'; a.href = canvas.toDataURL('image/png'); a.click();
-};
-
-// Distraction-Free Reading Room
-window._readerItems = []; window._readerIdx = 0; window._readerSize = 1.22; window._readerTheme = 'reader-paper';
-window.openReadingRoom = function (items, startIdx) {
-  window._readerItems = items || [];
-  window._readerIdx = startIdx || 0;
-  let rr = document.getElementById('readingRoom');
-  if (!rr) {
-    rr = document.createElement('div');
-    rr.id = 'readingRoom';
-    rr.className = 'hidden fixed inset-0 z-[120] reader-paper overflow-y-auto transition-colors duration-300';
-    rr.innerHTML = '<div class="sticky top-0 z-10 border-b reader-border backdrop-blur bg-inherit/90">'
-      + '<div class="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between gap-3">'
-      + '<button id="rrClose" class="text-sm font-medium hover:opacity-70" data-i18n="readerClose">סגירה</button>'
-      + '<div class="flex items-center gap-2">'
-      + '<button id="rrDec" class="px-2 py-1 text-sm border reader-border" title="Smaller text">א-</button>'
-      + '<button id="rrInc" class="px-2 py-1 text-sm border reader-border" title="Larger text">א+</button>'
-      + '<button id="rrPaper" class="w-5 h-5 rounded-full bg-[#FAF7F2] border border-[#C2B6A2]" title="Paper"></button>'
-      + '<button id="rrSepia" class="w-5 h-5 rounded-full bg-[#EFE6D5] border border-[#C2B6A2]" title="Sepia"></button>'
-      + '<button id="rrNight" class="w-5 h-5 rounded-full bg-[#181A1F] border border-[#555]" title="Night"></button>'
-      + '<button id="rrPrint" class="hidden sm:inline px-2.5 py-1 text-xs border reader-border" data-i18n="readerPrint">הדפסה</button>'
-      + '</div></div></div>'
-      + '<article id="readingRoomContent" class="max-w-2xl mx-auto px-6 py-16 md:py-24 space-y-8">'
-      + '<p id="rrChapter" class="chapter-label text-center"></p>'
-      + '<h2 id="rrTitle" class="font-serif-book text-4xl md:text-5xl font-bold text-center leading-tight"></h2>'
-      + '<div class="w-12 h-px bg-[#A8844E] mx-auto"></div>'
-      + '<div id="rrBody" class="whitespace-pre-line leading-[2.05] font-normal"></div>'
-      + '<div class="pt-14 mt-10 border-t reader-border flex justify-between items-center text-sm font-medium">'
-      + '<button id="rrPrev" class="hover:opacity-70" data-i18n="readerPrev">← הקטע הקודם</button>'
-      + '<button id="rrNext" class="hover:opacity-70" data-i18n="readerNext">הקטע הבא →</button>'
-      + '</div></article>';
-    document.body.appendChild(rr);
-    const setTheme = (t) => { rr.classList.remove('reader-paper','reader-sepia','reader-night'); rr.classList.add(t); window._readerTheme = t; };
-    document.getElementById('rrClose').onclick = () => { rr.classList.add('hidden'); document.body.style.overflow = ''; };
-    document.getElementById('rrDec').onclick = () => { window._readerSize = Math.max(0.95, window._readerSize - 0.1); document.getElementById('rrBody').style.fontSize = window._readerSize + 'rem'; };
-    document.getElementById('rrInc').onclick = () => { window._readerSize = Math.min(1.65, window._readerSize + 0.1); document.getElementById('rrBody').style.fontSize = window._readerSize + 'rem'; };
-    document.getElementById('rrPaper').onclick = () => setTheme('reader-paper');
-    document.getElementById('rrSepia').onclick = () => setTheme('reader-sepia');
-    document.getElementById('rrNight').onclick = () => setTheme('reader-night');
-    document.getElementById('rrPrint').onclick = () => window.print();
-    document.getElementById('rrPrev').onclick = () => window.renderReaderAt(window._readerIdx - 1);
-    document.getElementById('rrNext').onclick = () => window.renderReaderAt(window._readerIdx + 1);
-    document.addEventListener('keydown', (e) => {
-      if (rr.classList.contains('hidden')) return;
-      if (e.key === 'Escape') { rr.classList.add('hidden'); document.body.style.overflow = ''; }
-    });
-  }
+window.toggleLang = function () {
+  localStorage.setItem('siteLang', window.getLang() === 'he' ? 'en' : 'he');
   window.applyI18n();
-  window.renderReaderAt(window._readerIdx);
-  rr.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
+  window.dispatchEvent(new CustomEvent('langchange'));
 };
-
-window.renderReaderAt = function (idx) {
-  if (!window._readerItems.length) return;
-  window._readerIdx = (idx + window._readerItems.length) % window._readerItems.length;
-  const k = window._readerItems[window._readerIdx];
-  const chNum = window.getLang() === 'he' ? ('פרק ' + (window.HEBREW_NUMS[window._readerIdx] || (window._readerIdx + 1)) + '׳') : ('Chapter ' + (window._readerIdx + 1));
-  document.getElementById('rrChapter').textContent = chNum;
-  document.getElementById('rrTitle').textContent = k.title || '';
-  const body = document.getElementById('rrBody');
-  body.textContent = k.content || '';
-  body.style.fontSize = window._readerSize + 'rem';
-  document.getElementById('readingRoom').scrollTo({ top: 0, behavior: 'smooth' });
+window.fetchWithTimeout = async function (url, opts, ms) {
+  const c = new AbortController();
+  const timer = setTimeout(() => c.abort(), ms || 5000);
+  try {
+    const r = await fetch(url, Object.assign({}, opts || {}, { signal: c.signal }));
+    clearTimeout(timer);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
 };
-
-// Search Modal
 window.openSearchModal = function () {
   let m = document.getElementById('searchModal');
   if (!m) {
-    m = document.createElement('div'); m.id = 'searchModal';
-    m.className = 'hidden fixed inset-0 z-[100] bg-black/55 backdrop-blur-sm flex items-start justify-center p-4 pt-20';
-    m.innerHTML = '<div class="bg-[#F9F6F0] border border-[#DDD5C7] shadow-2xl w-full max-w-2xl max-h-[78vh] flex flex-col">'
-      + '<div class="p-5 border-b border-[#DDD5C7] flex items-center gap-3">'
+    m = document.createElement('div');
+    m.id = 'searchModal';
+    m.className = 'hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-start justify-center p-4 pt-20';
+    m.innerHTML = '<div class="bg-[#FAF8F5] border border-[#DFD8CD] shadow-2xl w-full max-w-2xl max-h-[78vh] flex flex-col">'
+      + '<div class="p-5 border-b border-[#DFD8CD] flex items-center gap-3">'
       + '<form id="globalSearchForm" class="flex-1 flex gap-3 items-center">'
       + '<input id="globalSearchInput" type="search" class="archival-input flex-1 !py-2" data-i18n-placeholder="searchPlaceholder" />'
-      + '<button type="submit" class="btn-book-solid !py-2 !px-5 text-sm shrink-0" data-i18n="searchButton">חיפוש</button>'
-      + '</form><button id="closeSearchBtn" type="button" class="text-[#635D54] text-2xl px-2">×</button></div>'
-      + '<div id="globalSearchResults" class="p-6 overflow-y-auto space-y-6"></div></div>';
+      + '<button type="submit" class="btn-editorial-dark !py-2 !px-5 text-sm shrink-0" data-i18n="searchButton">חיפוש</button>'
+      + '</form>'
+      + '<button id="closeSearchBtn" type="button" class="text-[#5E5951] hover:text-[#1E1C1A] text-2xl leading-none px-2">×</button>'
+      + '</div><div id="globalSearchResults" class="p-6 overflow-y-auto space-y-6"></div></div>';
     document.body.appendChild(m);
     m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
     document.getElementById('closeSearchBtn').onclick = () => m.classList.add('hidden');
-    document.getElementById('globalSearchForm').onsubmit = async (e) => {
+    document.getElementById('globalSearchForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const q = document.getElementById('globalSearchInput').value.trim();
       const out = document.getElementById('globalSearchResults');
       if (!q) return;
-      out.innerHTML = '<p class="text-center text-[#635D54] py-6">' + window.esc(window.t('searchLoading')) + '</p>';
+      out.innerHTML = '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchLoading')) + '</p>';
       try {
         const d = await window.fetchWithTimeout(window.API_BASE + '/api/search?q=' + encodeURIComponent(q), {}, 5000);
         let html = '';
-        if (d.ktavim && d.ktavim.length) html += '<div><h3 class="chapter-label mb-2">' + window.esc(window.t('navKtavim')) + '</h3><div class="divide-y divide-[#DDD5C7]">' + d.ktavim.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-book text-lg font-bold">' + window.esc(k.title) + '</a>').join('') + '</div></div>';
-        if (d.memories && d.memories.length) html += '<div><h3 class="chapter-label mb-2">' + window.esc(window.t('navMemories')) + '</h3><div class="divide-y divide-[#DDD5C7]">' + d.memories.map((mem) => '<a href="memories.html" class="block py-3 text-sm">' + window.esc(mem.message).slice(0,140) + ' — ' + window.esc(mem.name) + '</a>').join('') + '</div></div>';
-        if (d.videos && d.videos.length) html += '<div><h3 class="chapter-label mb-2">' + window.esc(window.t('navVideos')) + '</h3><div class="divide-y divide-[#DDD5C7]">' + d.videos.map((v) => '<a href="videos.html#' + encodeURIComponent(v.section) + '" class="block py-3 font-medium">' + window.esc(v.title) + '</a>').join('') + '</div></div>';
-        if (d.articles && d.articles.length) html += '<div><h3 class="chapter-label mb-2">' + window.esc(window.t('navArticles')) + '</h3><div class="divide-y divide-[#DDD5C7]">' + d.articles.map((a) => '<a href="' + window.esc(window.ensureHttps(a.url)) + '" target="_blank" rel="noopener noreferrer" class="block py-3 font-medium">' + window.esc(a.title) + '</a>').join('') + '</div></div>';
-        out.innerHTML = html || '<p class="text-center text-[#635D54] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
+        if (d.ktavim && d.ktavim.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navKtavim')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.ktavim.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-display text-lg font-bold">' + window.esc(k.title) + '</a>').join('') + '</div></div>';
+        }
+        if (d.memories && d.memories.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navMemories')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.memories.map((mem) => '<a href="memories.html" class="block py-3 text-sm">' + window.esc(mem.message).slice(0, 140) + ' — ' + window.esc(mem.name) + '</a>').join('') + '</div></div>';
+        }
+        if (d.videos && d.videos.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navVideos')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.videos.map((v) => '<a href="videos.html#' + encodeURIComponent(v.section) + '" class="block py-3 font-medium">' + window.esc(v.title) + '</a>').join('') + '</div></div>';
+        }
+        if (d.articles && d.articles.length) {
+          html += '<div><h3 class="eyebrow mb-3">' + window.esc(window.t('navArticles')) + '</h3><div class="divide-y divide-[#DFD8CD]">'
+            + d.articles.map((a) => '<a href="' + window.esc(window.ensureHttps(a.url)) + '" target="_blank" rel="noopener noreferrer" class="block py-3 font-medium">' + window.esc(a.title) + '</a>').join('') + '</div></div>';
+        }
+        out.innerHTML = html || '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
       } catch (err) {
         const ql = q.toLowerCase();
         const kt = window.BACKUP_KTAVIM.filter((k) => (k.title + ' ' + k.content).toLowerCase().includes(ql));
-        out.innerHTML = kt.length ? kt.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-book text-lg font-bold border-b border-[#DDD5C7]">' + window.esc(k.title) + '</a>').join('') : '<p class="text-center text-[#635D54] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
+        out.innerHTML = kt.length
+          ? '<div class="divide-y divide-[#DFD8CD]">' + kt.map((k) => '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="block py-3 font-serif-display text-lg font-bold">' + window.esc(k.title) + '</a>').join('') + '</div>'
+          : '<p class="text-center text-[#5E5951] py-6">' + window.esc(window.t('searchEmpty')) + '</p>';
       }
-    };
+    });
   }
-  window.applyI18n(); m.classList.remove('hidden'); document.getElementById('globalSearchInput').focus();
+  window.applyI18n();
+  m.classList.remove('hidden');
+  document.getElementById('globalSearchInput').focus();
 };
 
-// Lightbox
 window._lbItems = []; window._lbIdx = 0;
-window.openLightbox = (items, start) => {
+window.openLightbox = function (items, start) {
   let lb = document.getElementById('galleryLightbox');
   if (!lb) {
-    lb = document.createElement('div'); lb.id = 'galleryLightbox';
-    lb.className = 'hidden fixed inset-0 z-[130] bg-black/95 backdrop-blur flex flex-col items-center justify-center p-4 md:p-10';
-    lb.innerHTML = '<button id="lbClose" class="absolute top-5 end-6 text-white/80 hover:text-white text-3xl">×</button>'
-      + '<button id="lbPrev" class="absolute start-4 md:start-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">‹</button>'
-      + '<button id="lbNext" class="absolute end-4 md:end-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">›</button>'
+    lb = document.createElement('div');
+    lb.id = 'galleryLightbox';
+    lb.className = 'hidden fixed inset-0 z-[110] lightbox-backdrop flex flex-col items-center justify-center p-4 md:p-10';
+    lb.innerHTML = '<button id="lbClose" type="button" class="absolute top-5 end-6 text-white/80 hover:text-white text-3xl leading-none">×</button>'
+      + '<button id="lbPrev" type="button" class="absolute start-4 md:start-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">‹</button>'
+      + '<button id="lbNext" type="button" class="absolute end-4 md:end-8 top-1/2 -translate-y-1/2 text-white/75 hover:text-white text-4xl px-2">›</button>'
       + '<img id="lbImg" src="" alt="" class="max-h-[82vh] max-w-[90vw] object-contain shadow-2xl" />'
-      + '<p id="lbCaption" class="text-[#DDD5C7] text-sm mt-4 text-center max-w-xl"></p>';
+      + '<p id="lbCaption" class="text-[#D6D0C5] text-sm mt-4 text-center max-w-xl"></p>';
     document.body.appendChild(lb);
     const close = () => lb.classList.add('hidden');
     document.getElementById('lbClose').onclick = close;
-    lb.onclick = (e) => { if (e.target === lb) close(); };
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
     document.getElementById('lbPrev').onclick = () => window.showLb(window._lbIdx - 1);
     document.getElementById('lbNext').onclick = () => window.showLb(window._lbIdx + 1);
-    document.addEventListener('keydown', (e) => { if (lb.classList.contains('hidden')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') window.showLb(window._lbIdx - 1); if (e.key === 'ArrowRight') window.showLb(window._lbIdx + 1); });
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') window.showLb(window._lbIdx - 1);
+      if (e.key === 'ArrowRight') window.showLb(window._lbIdx + 1);
+    });
   }
-  window._lbItems = items; window.showLb(start || 0);
+  window._lbItems = items;
+  window.showLb(start || 0);
 };
-window.showLb = (idx) => {
+window.showLb = function (idx) {
   if (!window._lbItems.length) return;
   window._lbIdx = (idx + window._lbItems.length) % window._lbItems.length;
   const it = window._lbItems[window._lbIdx];
@@ -718,108 +606,75 @@ window.showLb = (idx) => {
 
 document.addEventListener('DOMContentLoaded', () => {
   const mb = document.getElementById('mobileMenuBtn');
-  if (mb) mb.onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  if (mb) mb.addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
   const sb = document.getElementById('openSearchBtn');
-  if (sb) sb.onclick = window.openSearchModal;
+  if (sb) sb.addEventListener('click', window.openSearchModal);
   const lt = document.getElementById('langToggleBtn');
-  if (lt) lt.onclick = window.toggleLang;
-  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); window.openSearchModal(); } });
+  if (lt) lt.addEventListener('click', window.toggleLang);
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); window.openSearchModal(); }
+    if (e.key === 'Escape') { const sm = document.getElementById('searchModal'); if (sm) sm.classList.add('hidden'); }
+  });
   window.applyI18n();
 });
 
-    let qIdx = 0;
-    function showQuote(i) {
-      qIdx = (i + window.CURATED_QUOTES.length) % window.CURATED_QUOTES.length;
-      const q = window.CURATED_QUOTES[qIdx];
-      const el = document.getElementById('quoteDisplay');
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.textContent = '״' + q.text + '״';
-        document.getElementById('quoteSource').textContent = q.source;
-        el.style.opacity = '1';
-      }, 180);
-    }
-
-    let bookKtavim = window.BACKUP_KTAVIM;
-    function renderToc() {
-      const el = document.getElementById('tocList');
-      const isHe = window.getLang() === 'he';
-      el.innerHTML = bookKtavim.map((k, idx) => {
-        const num = isHe ? (window.HEBREW_NUMS[idx] || (idx + 1)) + '׳' : String(idx + 1).padStart(2, '0');
-        return '<div class="toc-row" data-idx="' + idx + '">'
-          + '<span class="chapter-label w-8 shrink-0">' + num + '</span>'
-          + '<span class="font-serif-book text-xl md:text-2xl font-bold text-[#1A1816] shrink-0">' + window.esc(k.title) + '</span>'
-          + '<span class="toc-dots hidden sm:block"></span>'
-          + '<span class="text-xs text-[#8C8479] shrink-0">' + (isHe ? 'לקריאה ←' : 'Read →') + '</span>'
-          + '</div>';
-      }).join('');
-      el.querySelectorAll('.toc-row').forEach((row) => {
-        row.onclick = () => window.openReadingRoom(bookKtavim, Number(row.dataset.idx));
-      });
-    }
-
-    async function loadBook() {
-      // Load live ktavim into Table of Contents
+    async function loadHomepage() {
+      const esc = window.esc;
+      // Ktavim
+      let ktavim = window.BACKUP_KTAVIM;
       try {
         const live = await window.fetchWithTimeout(window.API_BASE + '/api/ktavim', {}, 4500);
-        if (Array.isArray(live) && live.length) bookKtavim = live;
+        if (Array.isArray(live) && live.length) ktavim = live;
       } catch (e) {}
-      renderToc();
+      document.getElementById('ktavimPreview').innerHTML = ktavim.slice(0, 2).map((k) =>
+        '<a href="ktavim.html#' + encodeURIComponent(k.title) + '" class="ktav-entry block group">'
+        + '<h3 class="font-serif-display text-2xl md:text-3xl font-bold text-[#1E1C1A] group-hover:text-[#563263] transition mb-3">' + esc(k.title) + '</h3>'
+        + '<p class="text-[#4A4640] leading-[1.8] line-clamp-4 whitespace-pre-line mb-4">' + esc(k.content) + '</p>'
+        + '<span class="text-xs tracking-wider uppercase font-semibold text-[#B08E5B]">' + esc(window.t('readMore')) + '</span></a>'
+      ).join('');
 
-      // Load gallery plates (Cloudinary-safe)
-      const gEl = document.getElementById('galleryPlates');
+      // Gallery
+      const gEl = document.getElementById('galleryPreview');
       try {
         const g = await window.fetchWithTimeout(window.API_BASE + '/api/static-gallery', {}, 5000);
-        const isHe = window.getLang() === 'he';
         if (Array.isArray(g) && g.length) {
           const items = g.slice(0, 6).map((it) => ({
             src: it.url || (/^https?:/i.test(it.filename || '') ? it.filename : window.API_BASE + '/static-gallery/' + encodeURIComponent(it.filename)),
             caption: it.caption || ''
           }));
-          gEl.innerHTML = items.map((it, i) =>
-            '<figure class="plate-card" data-idx="' + i + '">'
-            + '<img src="' + window.esc(it.src) + '" alt="' + window.esc(it.caption || 'אפרים יכמן') + '" loading="lazy" />'
-            + '<figcaption class="pt-3 flex justify-between items-center text-xs text-[#8C8479]">'
-            + '<span>' + (isHe ? ('לוח ' + (window.HEBREW_NUMS[i] || (i+1)) + '׳') : ('Plate ' + (i+1))) + '</span>'
-            + '<span class="truncate max-w-[70%]">' + window.esc(it.caption || '') + '</span></figcaption></figure>'
+          gEl.innerHTML = items.map((it, idx) =>
+            '<div class="gallery-tile aspect-[4/3]" data-idx="' + idx + '"><img src="' + esc(it.src) + '" alt="' + esc(it.caption || 'אפרים יכמן') + '" loading="lazy" /></div>'
           ).join('');
-          gEl.querySelectorAll('.plate-card').forEach((card) => {
-            card.onclick = () => window.openLightbox(items, Number(card.dataset.idx));
+          gEl.querySelectorAll('.gallery-tile').forEach((tile) => {
+            tile.onclick = () => window.openLightbox(items, Number(tile.dataset.idx));
           });
         }
       } catch (e) {
-        gEl.innerHTML = '<div class="col-span-full text-center py-8"><a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="btn-book">' + window.esc(window.t('galleryViewAll')) + '</a></div>';
+        gEl.innerHTML = '<div class="col-span-full text-center py-8"><a href="https://photos.google.com/share/AF1QipN89f_2HUaJEG2117g_mPE25zQJxm2mDoHu2Asz-xvonLtq3fdoX6TZAu4nulZiww?key=TzNSMUdpMjZpLThsd0dHNlVITTk1VkNVWG1RUVp3" target="_blank" rel="noopener noreferrer" class="btn-editorial">' + esc(window.t('galleryViewAll')) + '</a></div>';
       }
 
-      // Load memories
-      let mems = window.BACKUP_MEMORIES;
+      // Memories
+      let memories = window.BACKUP_MEMORIES;
       try {
         const lm = await window.fetchWithTimeout(window.API_BASE + '/api/memories/approved', {}, 4500);
-        if (Array.isArray(lm) && lm.length) mems = lm;
+        if (Array.isArray(lm) && lm.length) memories = lm;
       } catch (e) {}
-      document.getElementById('memoriesSpread').innerHTML = mems.slice(0, 2).map((m) =>
-        '<blockquote class="border-t border-[#C2B6A2] pt-6 space-y-4 ' + (mems.length === 1 ? 'md:col-span-2 max-w-2xl mx-auto' : '') + '">'
-        + '<span class="font-serif-book text-5xl leading-none text-[#A8844E]/70 block">״</span>'
-        + '<p class="text-lg leading-[1.9] text-[#2C2925] line-clamp-6 whitespace-pre-line">' + window.esc(m.message) + '</p>'
-        + '<footer class="text-sm font-semibold text-[#563263]">— ' + window.esc(m.name) + '</footer></blockquote>'
+      document.getElementById('memoriesPreview').innerHTML = memories.slice(0, 2).map((m) =>
+        '<blockquote class="memory-quote"><span class="quote-mark" aria-hidden="true">״</span>'
+        + '<p class="text-[#2F2C28] text-lg leading-[1.85] line-clamp-5 whitespace-pre-line mb-5">' + esc(m.message) + '</p>'
+        + '<footer class="text-sm font-semibold text-[#563263]">— ' + esc(m.name) + '</footer></blockquote>'
       ).join('');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('nextQuoteBtn').onclick = () => showQuote(qIdx + 1);
-      document.getElementById('shareQuoteBtn').onclick = () => {
-        const q = window.CURATED_QUOTES[qIdx];
-        window.downloadQuoteCard(q.text, q.source);
-      };
-      loadBook();
-      window.addEventListener('langchange', () => renderToc());
-
-      document.getElementById('memoryForm').onsubmit = async (e) => {
+      loadHomepage();
+      window.addEventListener('langchange', loadHomepage);
+      document.getElementById('memoryForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('memorySubmitBtn');
         const st = document.getElementById('memoryStatus');
         btn.disabled = true; btn.textContent = window.t('formSending');
-        st.className = 'text-center text-sm text-[#635D54]'; st.textContent = window.t('formSending');
+        st.className = 'text-center text-sm text-[#5E5951]'; st.textContent = window.t('formSending');
         try {
           const r = await fetch(window.API_BASE + '/api/memories', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -830,8 +685,10 @@ document.addEventListener('DOMContentLoaded', () => {
           st.className = 'text-center text-sm font-medium text-[#2A5C45]'; st.textContent = window.t('formSuccess');
         } catch (err) {
           st.className = 'text-center text-sm font-medium text-[#8C2D2D]'; st.textContent = window.t('formError');
-        } finally { btn.disabled = false; btn.textContent = window.t('formSubmit'); }
-      };
+        } finally {
+          btn.disabled = false; btn.textContent = window.t('formSubmit');
+        }
+      });
     });
   </script>
 </body></html>
