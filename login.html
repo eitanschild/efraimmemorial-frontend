@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>כניסת מנהל – ספר הזיכרון</title>
+  <meta name="description" content="אתר הזיכרון לסמ״ר אפרים יכמן ז״ל – כתבים, יומנים, זיכרונות, סרטונים והספר דרך אפרים." />
+  <meta name="keywords" content="אפרים יכמן, דרך אפרים, צועדים בעבודת המידות, Ephraim Jackman, Derech Ephraim, ספר זיכרון, גבעתי, אלון שבות" />
+  <link rel="canonical" href="https://www.ephraimjackman.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:site_name" content="אפרים יכמן ז״ל" />
+  <meta property="og:title" content="כניסת מנהל – ספר הזיכרון" />
+  <meta property="og:description" content="אתר הזיכרון לסמ״ר אפרים יכמן ז״ל – כתבים, יומנים, זיכרונות, סרטונים והספר דרך אפרים." />
+  <meta property="og:url" content="https://www.ephraimjackman.com/" />
+  <meta property="og:image" content="https://efraimemorial-production.up.railway.app/uploads/hero-bg.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="כניסת מנהל – ספר הזיכרון" />
+  <meta name="twitter:description" content="אתר הזיכרון לסמ״ר אפרים יכמן ז״ל – כתבים, יומנים, זיכרונות, סרטונים והספר דרך אפרים." />
+  <meta name="twitter:image" content="https://efraimemorial-production.up.railway.app/uploads/hero-bg.jpg" />
   <meta name="description" content="ספר הזיכרון לסמ״ר אפרים יכמן ז״ל — כתבים, מכתבים, תמונות וסרטונים." />
   <meta property="og:title" content="ספר הזיכרון – אפרים יכמן ז״ל" />
   <meta property="og:description" content="״היופי האמיתי הוא האמת״" />
@@ -97,6 +111,24 @@ html[lang="en"] .chapter-label { text-transform: uppercase; letter-spacing: 0.16
 .btn-book-light:hover { background: #F9F6F0; color: var(--cinema); }
 
 
+
+
+/* 3D book presentation */
+.book-cover-3d {
+  box-shadow:
+    -10px 14px 28px rgba(26, 24, 22, 0.24),
+    -2px 4px 10px rgba(26, 24, 22, 0.14),
+    inset 6px 0 12px rgba(255, 255, 255, 0.12),
+    inset -3px 0 8px rgba(0, 0, 0, 0.22);
+  border-radius: 3px 6px 6px 3px;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+.book-cover-3d:hover {
+  transform: translateY(-4px) rotate(-0.8deg);
+  box-shadow:
+    -14px 22px 38px rgba(26, 24, 22, 0.28),
+    -3px 6px 14px rgba(26, 24, 22, 0.16);
+}
 
 /* Elevated header polish */
 header.folio-nav { border-top: 2px solid rgba(223, 196, 152, 0.72); }
@@ -321,7 +353,22 @@ window.SITE_I18N = {
   he: {
     siteTitle: 'ספר הזיכרון – אפרים יכמן',
     navHome: 'השער',
+    navBook: 'הספר',
     navKtavim: 'כתבי אפרים',
+    bookSpotlightEyebrow: 'הספר החדש',
+    bookSpotlightTitle: 'דרך אפרים',
+    bookSpotlightSubtitle: 'צועדים בעבודת המידות · לאורו של אפרים יכמן',
+    bookSpotlightDesc: 'קטעים מיומניו וכתביו של אפרים מסודרים לפי מידות, בתוספת סיפורים קצרים ממכריו ועצות מעשיות לדרך.',
+    bookSpotlightCta: 'לפרטים ולהזמנת הספר',
+    bookPageBadge: 'ספר זיכרון ועבודת המידות',
+    bookPageQuote: '״שנזכה לקידוש ה׳ ולתפקוד טוב של המחלקה. שנמצה יכולות ושלא אכנע. שנוביל לאמת. שנחתור למגע. שנאהב את ה׳ באמת וביראה״',
+    bookPageQuoteSource: '(מיומנו של אפרים)',
+    bookOrderHeading: 'להזמנת הספר',
+    bookOrderSoon: 'מכירת הספר אונליין תיפתח כאן בקרוב. אם הגעתם מכתבה או פודקאסט — שמרו את הקישור או חזרו לבקר בקרוב.',
+    bookOrderBtnLive: 'להזמנת הספר עכשיו',
+    bookCopyLink: 'העתקת קישור לעמוד הספר',
+    bookCopied: 'הקישור הועתק ✓',
+    bookExploreHeading: 'בינתיים — הכירו עוד מאפרים',
     navMemories: 'מכתבים וזכרונות',
     navGallery: 'גלריה',
     navVideos: 'סרטונים',
